@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use OpenQbD, please cite it as below."
+type: software
+title: "OpenQbD: Quality by Design as code"
+abstract: >-
+  An open data model and gap checker for the Quality by Design chain
+  (QTPP, quality attributes, risk assessment, studies, control strategy),
+  with a worked example transcribed from the public A-VAX vaccine case study.
+authors:
+  - family-names: Gilbert
+    given-names: Philippe-Alexandre
+version: 0.1.0
+date-released: 2026-12-24
+license: Apache-2.0
+repository-code: "https://github.com/PAG-droid/openqbd"
+keywords:
+  - quality by design
+  - vaccines
+  - CMC
+  - ICH Q8
+  - ICH Q9
+  - control strategy
+  - regulatory science

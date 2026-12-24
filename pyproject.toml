@@ -1,6 +1,6 @@
 [project]
 name = "openqbd"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Quality by Design as code: an open data model and gap checker for the QTPP -> CQA -> risk -> control strategy chain."
 readme = "README.md"
 license = "Apache-2.0"
