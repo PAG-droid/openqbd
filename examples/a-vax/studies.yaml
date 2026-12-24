@@ -1,0 +1,45 @@
+# Part 2: the upstream polysaccharide studies (sections 4.4-4.7). Results are summarised
+# in words as A-VAX reports them; the response-surface data themselves are not reproduced.
+
+- id: ST-01
+  type: doe
+  design: Multivariable central composite design
+  factors: [PP-03, PP-04, PP-11, PP-14]
+  responses: [CQA-20, CQA-11, CQA-21]
+  outcome: >-
+    Factors explored: RM #1 18-22 g/L, RM #2 8-12 g/L, time to inactivation -30 to 150 minutes,
+    incubation temperature 35-39 C (p. 88). Ps yield, a key process attribute, was also a
+    response but is not modelled as a quality attribute here. Summary of impacts (Table 4-8):
+    RM 1 no impact; RM 2 impacts the number of Ps repeat units; time to inactivation and
+    incubation temperature impact Ps yield and % lysis. The DOE found "no significant
+    interactions among the parameters" (p. 100).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.4, pp. 88-89"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99; section 4.6, p. 100"}
+
+- id: ST-02
+  type: ofat
+  design: One factor at a time around set points
+  factors: [PP-04, PP-11]
+  responses: [CQA-20]
+  outcome: >-
+    RM 2 explored at 7-11 g/L: "a threshold concentration of RM 2 is needed to yield a consistent
+    number of polysaccharide repeat units. This RM 2 value is 10 +/- 2 g/L" (p. 100). Time to
+    inactivation was "further defined around [its] set point"; the response measured for it is
+    not stated in the text, so only the RM 2 response is linked. Incubation temperature was not
+    explored further because it is well controlled and the DOE range was sufficient (p. 100).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.6, p. 100"}
+
+- id: ST-03
+  type: ofat
+  design: Three independent lots of RM 2 compared by T-test
+  factors: [MA-01]
+  responses: [CQA-20]
+  outcome: >-
+    No significant difference in Ps repeat units among the three lots (Figure 4-18). A-VAX
+    adds that later manufacturing data from more than 100 lots "revealed that lot-to-lot
+    variability in RM 2 led to variability in product yield, which was not evident through
+    this initial series of OFAT experiments" (p. 101).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.7, p. 101"}

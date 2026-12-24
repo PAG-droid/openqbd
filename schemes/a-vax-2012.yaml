@@ -1,0 +1,43 @@
+# Scoring as published in A-VAX (CMC-Vaccines Working Group, May 2012, v1.0,
+# placed in the public domain via PDA). Page numbers are the document's own
+# ("Page N of 381"). Transcribed and checked against the rendered tables.
+id: a-vax-2012
+name: A-VAX quality-attribute severity (impact x uncertainty) and process FMEA (S x O x D)
+status: verified
+source: >-
+  A-VAX: Applying Quality by Design to Vaccines, CMC-Vaccines Working Group, May 2012.
+  CQA scoring: section 2.6, Equation 2-1 and Tables 2-5, 2-6, 2-7 (pp. 34-37).
+  Process FMEA: section 4.8.1, Equation 4-1 and Tables 4-9, 4-10 (pp. 101-102).
+
+cqa:
+  # Table 2-5: Minimal = 2, Moderate = 8, Very High = 25 (impact on safety and efficacy).
+  # Table 2-6: 1 = published limits widely accepted ... 5 = no information available.
+  factors: [impact, uncertainty]
+  scales:
+    impact: [2, 8, 25]
+    uncertainty: [1, 2, 3, 4, 5]
+  combine: product
+  # Table 2-7 footnote: critical >= 25 (red), borderline 10-24 (yellow), less critical <= 10 (green).
+  # The footnote's bands overlap at 10; the Table 2-7 matrix colours 10 (2 x 5) green, so 10 is
+  # treated as less critical here. No achievable severity lies between 10 and 16, so the
+  # borderline threshold of 11 changes nothing in practice.
+  thresholds:
+    - {min: 25, label: critical}
+    - {min: 11, label: borderline}
+    - {min: 0, label: less-critical}
+  escalate: [critical]
+
+risk:
+  # Table 4-9: severity, occurrence and detection each scored 1, 3 or 9.
+  factors: [severity, occurrence, detection]
+  scales:
+    severity: [1, 3, 9]
+    occurrence: [1, 3, 9]
+    detection: [1, 3, 9]
+  combine: product
+  # Table 4-10: 1-8 not a CPP; 9-26 potential CPP; 27-729 CPP, "test experimentally for process range".
+  thresholds:
+    - {min: 27, label: CPP}
+    - {min: 9, label: potential-CPP}
+    - {min: 0, label: not-CPP}
+  escalate: [CPP]

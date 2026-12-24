@@ -1,0 +1,300 @@
+# Control strategy transcribed from A-VAX section 3 (pp. 47-77).
+#
+# Sources used:
+#   Tables 3-3 to 3-6  final control strategy for potency, host cell DNA, fragments and
+#                      free polysaccharide (pp. 50-52)
+#   Tables 3-8 to 3-10 CQA/CPP correlations for upstream, downstream and drug product (pp. 62-64)
+#   Tables 3-11 to 3-13 registered release and in-process tests (pp. 65-70). Table 3-11 is
+#                      titled "Initial DRAFT"; grey cells are "marked for potential removal"
+#   Table 3-14         release tests for characterization, not registered (p. 71)
+#   Table 3-15         tests targeted for removal (pp. 71-73)
+#   Input Materials Control (p. 74)
+#
+# Acceptance criteria are copied as printed. Where a table shows only a tick
+# and no limit, the criterion says so rather than inventing one. A-VAX itself
+# is inconsistent in two places (potency, free Ps). Both values are kept, each
+# with its own source; see README.md, observations 7 and 8.
+#
+# Not modelled: host cell proteins and host cell DNA, which are registered at the
+# PS and VLP stages (Table 3-12) and targeted for removal (Table 3-15). Neither is
+# among the 19 Round 2 attributes in Table 2-10, and this example does not add
+# attributes that A-VAX did not score.
+
+# --- Potency (CQA-01, CQA-02) ---
+
+- id: CS-01
+  type: release-specification
+  controls_cqas: [CQA-01]
+  description: >-
+    Potency of serotypes 1-4 (A-VAX1-A-VAX4) at release by in vitro mAb-based competitive
+    ELISA. The murine assay is kept only to characterize major process and facility changes.
+  acceptance_criterion: "0.77 - 1.30 (Table 3-3); Table 3-12 prints 70-130% for DS, DPLyo and DP/Diluent"
+  rationale: >-
+    A-VAX: concordance between the murine assay and the in vitro ELISAs, plus the ethics of
+    routine animal testing, led to in vitro release testing for serotypes 1-4 (p. 50). The
+    release range comes from a process capability analysis at Cpm = 1.0 (Annex 1, Tables 3-17
+    and 3-18, pp. 75-77).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-3, p. 50; lines 1131-1145"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 68"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Annex 1, Tables 3-17 and 3-18, pp. 75-77"}
+
+- id: CS-02
+  type: release-specification
+  controls_cqas: [CQA-02]
+  description: >-
+    Potency of serotype 5 (A-VAX5) at release by rate nephelometry, which replaces the murine
+    serology assay for routine commercial release.
+  acceptance_criterion: "0.50 - 2.00 (Table 3-3); Table 3-12 prints 70-130% for DS, DPLyo and DP/Diluent"
+  rationale: >-
+    A-VAX: once process consistency is shown through validation, "the murine in vivo test will
+    be omitted and replaced by the rate nephelometry test for routine commercial release" (p. 50).
+    Editorial: CQA-02 is scored as the murine assay for type 5; this element links to it because
+    it controls the same attribute, type 5 potency, by a different method.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-3, p. 50; lines 1137-1145"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 68"}
+
+- id: CS-03
+  type: stability
+  controls_cqas: [CQA-01, CQA-02]
+  description: Minimum potency at expiry, derived from stability loss rate over a 24-month shelf life.
+  acceptance_criterion: "A-VAX1-A-VAX4 >= 0.50; A-VAX5 >= 0.35"
+  rationale: >-
+    A-VAX: minimum and maximum potencies are asymmetric about the target of 1.00 because the
+    expiry minimum includes stability loss (Table 3-18, p. 77).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-3, p. 50"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Equation 3-2 and Table 3-18, pp. 76-77"}
+
+# --- Purity and product-derived impurities (CQA-04, -05, -06, -12) ---
+
+- id: CS-04
+  type: release-specification
+  controls_cqas: [CQA-04]
+  description: >-
+    Monomer. VLP by asymmetrical flow FFF; DS and DPLyo by reducing CGE. The DP/Diluent cell
+    is grey (marked for potential removal); Table 3-15 says the test applies to DPLyo, with no
+    change on dilution.
+  acceptance_criterion: "PS <= 5%; VLP 80-90%; DS >= 95%; DPLyo >= 95%; DP/Diluent >= 95%"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 68"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-15, p. 72"}
+
+- id: CS-05
+  type: release-specification
+  controls_cqas: [CQA-05, CQA-06]
+  description: >-
+    Complexes (dimer + trimer). VLP by asymmetrical flow FFF; DS and DPLyo by non-reducing CGE.
+  acceptance_criterion: "VLP, DS, DPLyo and DP/Diluent <= 10%"
+  rationale: >-
+    Editorial: Table 2-10 scores complexes/aggregates twice, once as purity (CQA-05) and once as
+    a product-derived impurity (CQA-06), both by non-reducing CGE. Table 3-12 registers one
+    test for complexes, so this element covers both.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 68"}
+
+- id: CS-06
+  type: release-specification
+  controls_cqas: [CQA-12]
+  description: >-
+    Aggregates (> trimer). PS by HPSEC-MALS-RI, VLP by asymmetrical flow FFF, DS by DLS.
+  acceptance_criterion: "PS <= 5%; VLP <= 1%; DS registered (tick) with no limit printed"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 68"}
+
+# --- Process-derived impurities (CQA-03, CQA-07) ---
+
+- id: CS-07
+  type: parameter-control
+  controls_cqas: [CQA-03]
+  description: >-
+    PS extraction: temperature and pH are the CPPs identified for residual peptidoglycan
+    content and PS size. Extraction parameters are not modelled in process.yaml.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-9, p. 63; lines 1565-1569"}
+
+- id: CS-08
+  type: release-specification
+  controls_cqas: [CQA-07]
+  description: >-
+    Conjugation reactants at DS by RP-HPLC. The cell is grey (marked for potential removal).
+  acceptance_criterion: "DS registered (tick) with no limit printed"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 69"}
+
+# --- Structure / function (CQA-10, CQA-11, CQA-13) ---
+
+- id: CS-09
+  type: characterization
+  controls_cqas: [CQA-10]
+  description: >-
+    Linear and conformational epitopes on VLP by mAb-based ELISA (desorbed) or peptide map.
+    Listed as a release test for characterization, not registered.
+  acceptance_criterion: Report results
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-14, p. 71"}
+
+- id: CS-10
+  type: release-specification
+  controls_cqas: [CQA-11]
+  description: Polysaccharide size by type at PS release, HPSEC-MALS-RI.
+  acceptance_criterion: >-
+    Type 1: 6.6-9.2 kD; Type 2: 8.8-12.3 kD; Type 3: 6.6-9.2 kD; Type 4: 11.0-15.3 kD;
+    Type 3 [sic, fifth row]: 13.2-18.4 kD
+  rationale: >-
+    The table prints "Type 3" twice; the fifth row is presumably type 5 but is transcribed as
+    printed (README, observation 9).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-11, p. 65"}
+
+- id: CS-11
+  type: in-process-control
+  controls_cqas: [CQA-11]
+  description: >-
+    Polysaccharide size measured at line by HPSEC at the activation step ("a true in-process
+    test").
+  acceptance_criterion: "< 15,000 kD"
+  rationale: >-
+    A-VAX moved Ps size testing upstream to the activated polysaccharide (p. 41); section 3
+    states the in-process limit (p. 63).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "p. 63, lines 1576-1577; Table 3-13, p. 70"}
+    - {type: case-study, ref: A-VAX 2012, locator: "p. 41, lines 865-869"}
+
+- id: CS-12
+  type: release-specification
+  controls_cqas: [CQA-13]
+  description: >-
+    Free polysaccharide in the drug product (final control strategy). Extent of conjugation by
+    reducing CGE is retained as a release test; data are also trended against tighter internal
+    limits in the quality system.
+  acceptance_criterion: "<= 40% (DP, all serotypes)"
+  rationale: >-
+    A-VAX: animal studies on batches formulated with 5-40% free Ps showed only a modest effect,
+    with immunogenicity endpoints met; the limit is the broadest range shown to give an adequate
+    immune response (pp. 51-52).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-6, p. 52; lines 1191-1211"}
+
+- id: CS-13
+  type: release-specification
+  controls_cqas: [CQA-13]
+  description: Free Ps by high-pH HPAEX-PAD and free VLP by reducing CGE, at DS and DPLyo.
+  acceptance_criterion: "Free Ps: DS <= 10%, DPLyo <= 10%. Free VLP: DS registered (tick) with no limit printed"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-12, p. 69"}
+
+- id: CS-14
+  type: parameter-control
+  controls_cqas: [CQA-13]
+  description: >-
+    PS/VLP conjugation: DAPS concentration is the CPP for free PS; DAPS and VLP concentrations
+    for PS/VLP size. Conjugation parameters are not modelled in process.yaml.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-9, p. 63; lines 1579-1583"}
+
+# --- Quantity (CQA-14, -15, -16, -19) ---
+
+- id: CS-15
+  type: release-specification
+  controls_cqas: [CQA-14]
+  description: Quantity as protein content by BCA.
+  acceptance_criterion: "VLP 0.9-1.1 mg/mL; DS 'TBD g/mL' as printed"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-11, pp. 65-66"}
+
+- id: CS-16
+  type: release-specification
+  controls_cqas: [CQA-15]
+  description: >-
+    Quantity as PS content by HPLC at DS. The DP/Diluent cell is grey; Table 3-15 says the test
+    applies to DPLyo, with no change on dilution.
+  acceptance_criterion: "DS, DPLyo and DP/Diluent: 5 mcg each of Ps 1-4, 50 mcg Ps 5"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-11, p. 66"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-15, pp. 71-72"}
+
+- id: CS-17
+  type: release-specification
+  controls_cqas: [CQA-16]
+  description: >-
+    Fill volume in container, compendial. The DP/Diluent cell is grey; Table 3-15 says the test
+    is "more relevant with adjuvanted diluents".
+  acceptance_criterion: "Diluent >= 0.5 mL; DP/Diluent >= 0.5 mL"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-11, p. 66"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-15, p. 71"}
+
+- id: CS-18
+  type: release-specification
+  controls_cqas: [CQA-19]
+  description: Aluminum content, compendial. The DP/Diluent cell is grey (applies to adjuvant only, Table 3-15).
+  acceptance_criterion: "Diluent and DP/Diluent: 0.3 +/- 0.05 mg/mL as AlPO4"
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-11, p. 66"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-15, p. 72"}
+
+# --- Safety (CQA-17) ---
+
+- id: CS-19
+  type: release-specification
+  controls_cqas: [CQA-17]
+  description: Endotoxin, compendial, at every stage from PS and VLP to DP/Diluent.
+  acceptance_criterion: "< 5 EU/kg of body mass"
+  rationale: >-
+    Table 3-15 notes that rabbit pyrogenicity is replaced by the endotoxin test, and that the
+    DP/Diluent test applies to DPLyo and adjuvant only because reconstitution is not aseptic.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-13, p. 70"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-15, pp. 72-73"}
+
+# --- Adsorption (CQA-18) ---
+
+- id: CS-20
+  type: parameter-control
+  controls_cqas: [CQA-18]
+  description: >-
+    Formulation: pH, sucrose and NaCl are the CPPs identified for PS-VLP binding to the
+    aluminum adjuvant. There is no release specification for adsorption. Formulation
+    parameters are not modelled in process.yaml.
+  rationale: >-
+    A-VAX's lifecycle figure shows adsorption ending with "No Release Spec" (Figure 3-2, p. 48),
+    in line with the p. 42 note that it may be removed from the release specification.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-10, p. 64; p. 63, lines 1591-1594"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Figure 3-2, p. 48"}
+
+# --- Upstream polysaccharide fermentation (CQA-20, CQA-21; process.yaml) ---
+
+- id: CS-21
+  type: parameter-control
+  controls_cqas: [CQA-20, CQA-21]
+  controls_factors: [PP-04]
+  description: >-
+    RM #2 controls the number of unit repeats; RM #2, time to inactivation and incubation
+    temperature control percent lysis.
+  rationale: >-
+    A-VAX footnote: "RM 2 as a material input is treated in a manner equivalent to a CPP"
+    (p. 62). Editorial: PP-04 is the RM 2 addition parameter from Table 4-11.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-8 and footnote 1, p. 62; lines 1543-1549"}
+
+- id: CS-22
+  type: parameter-control
+  controls_cqas: [CQA-21]
+  controls_factors: [PP-11, PP-14]
+  description: Time to inactivation (inactivation criterion) and incubation temperature, controlling percent lysis.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 3-8, p. 62; lines 1547-1549"}
+
+- id: CS-23
+  type: raw-material-specification
+  controls_cqas: [CQA-20]
+  controls_factors: [MA-01]
+  description: >-
+    Complex raw material #2 specification, revised to include a requirement for nitrogen levels
+    after process monitoring traced reduced variability to a vendor with better nitrogen control.
+    Changes to the supplier's process trigger multi-lot evaluation and a comparability study.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Input Materials Control, p. 74, lines 1671-1683"}

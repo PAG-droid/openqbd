@@ -1,0 +1,238 @@
+# Quality attributes, test methods and impact/uncertainty scores transcribed from
+# Table 2-10 "Triage Round 2 CQAs and Risk Assessment for Reconstituted A-VAX
+# (adjuvant + Ps-conjugate)" (p. 40). Criticality is left for the a-vax-2012 scheme
+# to derive (severity = impact x uncertainty, critical >= 25).
+#
+# Editorial choices (see README.md): `group` keeps A-VAX's own heading verbatim;
+# `category` maps it to the OpenQbD vocabulary; every attribute links to both
+# QTPP-11 (efficacy) and QTPP-12 (safety) because A-VAX scores impact on safety and
+# efficacy jointly and does not map attributes to individual QTPP elements.
+# A-VAX section 2 gives scores without a per-attribute rationale; the rationale
+# field says so rather than inventing one.
+
+- id: CQA-01
+  attribute: Potency, serotypes 1-4 (correlation)
+  group: Potency
+  category: potency
+  test_method: mAb-based Competitive ELISA (adsorbed)
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: &table210 [{type: case-study, ref: A-VAX 2012, locator: "Table 2-10, p. 40"}]
+
+- id: CQA-02
+  attribute: Potency, animal model for type 5
+  group: Potency
+  category: potency
+  test_method: Murine Serology (adsorbed)
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-03
+  attribute: Peptidoglycan level
+  group: Purity (desorbed Ps-VLP)
+  category: purity
+  test_method: Calculated
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 8, uncertainty: 3}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-04
+  attribute: Monomer
+  group: Purity (desorbed Ps-VLP)
+  category: purity
+  test_method: Reducing CGE
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-05
+  attribute: Complexes/aggregates (purity)
+  group: Purity (desorbed Ps-VLP)
+  category: purity
+  test_method: Non-reducing CGE
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-06
+  attribute: Complexes/aggregates (product-derived impurity)
+  group: Product-derived Impurity (desorbed Ps-VLP)
+  category: impurity
+  test_method: Non-reducing CGE
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 3}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-07
+  attribute: Activation and conjugation reactants
+  group: Process-derived Impurity
+  category: impurity
+  test_method: Calculated
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 8, uncertainty: 5}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-08
+  attribute: VLP structure
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: Cryo-TEM
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 8, uncertainty: 5}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-09
+  attribute: Ps/VLP/adjuvant ratio
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: Calculated
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 8, uncertainty: 5}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-10
+  attribute: VLP linear and conformational epitopes
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: mAb-based ELISA (desorbed)
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 8, uncertainty: 5}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-11
+  attribute: Ps size distribution
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: HPSEC-MALLS-RI
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 5}
+  rationale: >-
+    Scores as published. A-VAX notes Ps size "is important in eliciting an appropriate
+    immune response" and that its testing was moved upstream to the activated polysaccharide (p. 41).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 2-10, p. 40"}
+    - {type: case-study, ref: A-VAX 2012, locator: "p. 41, lines 865-869"}
+
+- id: CQA-12
+  attribute: Size of aggregates
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: DLS (desorbed)
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 5}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-13
+  attribute: Extent of conjugation (as Ps-VLP, free Ps, and free VLP)
+  group: Structure/Function (Charac.) (adsorbed Ps-VLP unless indicated)
+  category: structure-function
+  test_method: Reducing CGE
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 3}
+  rationale: >-
+    Scores as published. A-VAX states that unconjugated Ps does not elicit an immune
+    response, so free Ps and VLP and the extent of conjugation must be controlled (p. 29).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 2-10, p. 40"}
+    - {type: case-study, ref: A-VAX 2012, locator: "section 2.3, p. 29, lines 589-591"}
+
+- id: CQA-14
+  attribute: Quantity (as protein content)
+  group: Other
+  category: quantity
+  test_method: Calculated
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-15
+  attribute: Quantity (as Ps content)
+  group: Other
+  category: quantity
+  test_method: Calculated
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 2}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-16
+  attribute: Fill volume in container
+  group: Other
+  category: quantity
+  test_method: Compendial
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 1}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-17
+  attribute: Endotoxin
+  group: Other
+  category: safety
+  test_method: Compendial
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 1}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+- id: CQA-18
+  attribute: Completeness of adsorption (adsorption to Al)
+  group: Other
+  category: other
+  test_method: mAb-based ELISA (adsorbed)
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 5}
+  rationale: >-
+    Scores as published. A-VAX discusses adjusting this attribute's interpretation if
+    literature on a licensed vaccine links adsorption to clinical performance (p. 37), and
+    notes it may later be removed from the release specification (p. 42).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 2-10, p. 40"}
+    - {type: case-study, ref: A-VAX 2012, locator: "p. 37, lines 820-824; p. 42, lines 898-900"}
+
+- id: CQA-19
+  attribute: Aluminum content
+  group: Other
+  category: quantity
+  test_method: ICP or AA
+  linked_qtpp: [QTPP-11, QTPP-12]
+  scores: {impact: 25, uncertainty: 1}
+  rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
+  sources: *table210
+
+# --- Part 2: upstream polysaccharide attributes (section 4.4.1, p. 89) ---
+# A-VAX does not score these; they are the DOE response variables it links to final CQAs.
+
+- id: CQA-20
+  attribute: Number of polysaccharide repeat units (identity and integrity)
+  group: Upstream DOE response variable (section 4.4.1)
+  category: structure-function
+  test_method: 1H-NMR
+  linked_cqas: [CQA-01]
+  rationale: >-
+    A-VAX: "This parameter impacts potency CQA, measured in Ps-VLP through ELISA" (p. 89).
+    The ELISA potency attribute is CQA-01.
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "section 4.4.1, p. 89, lines 2003-2004"}]
+
+- id: CQA-21
+  attribute: Percentage lysis
+  group: Upstream DOE response variable (section 4.4.1)
+  category: other
+  linked_cqas: [CQA-11]
+  rationale: >-
+    A-VAX: percentage lysis "is tied to Ps length and subsequently the potency critical quality
+    attribute (CQA)" (p. 89). Editorial: Ps length is modelled as CQA-11 (Ps size distribution).
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "section 4.4.1, p. 89, lines 2011-2012"}]

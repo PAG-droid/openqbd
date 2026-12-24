@@ -1,0 +1,14 @@
+# A-VAX worked example: QTPP, CQAs, upstream polysaccharide process and control strategy.
+# Source: "A-VAX: Applying Quality by Design to Vaccines", CMC-Vaccines Working Group,
+# May 2012, v1.0, placed in the public domain via PDA. A-VAX is a fictional product
+# (a vaccine against the fictional disease "cooties"). See README.md in this folder
+# for what is transcribed and what is an editorial mapping.
+id: a-vax
+name: A-VAX pentavalent polysaccharide-VLP conjugate vaccine (public case study)
+modality: glycoconjugate
+stage: late-development      # editorial: A-VAX "has successfully completed a Phase 2 clinical trial" (p. 27)
+scoring_scheme: a-vax-2012
+data_class: public-case-study
+# Part 1 covers A-VAX section 2 (QTPP, CQAs); part 2 covers section 4 (upstream
+# polysaccharide: process, FMEA, studies). Part 3 covers section 3 (control strategy).
+# All parts are now present, so not_yet_modelled is empty and every rule runs.

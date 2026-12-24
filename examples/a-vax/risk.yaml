@@ -1,0 +1,186 @@
+# Part 2: the upstream polysaccharide FMEA, Table 4-11 (p. 103), one risk link per row,
+# transcribed verbatim (including the source's spelling) from the rendered table.
+# Scores are S x O x D on the 1/3/9 scale of Table 4-9; rank is derived by the a-vax-2012
+# scheme (Table 4-10) unless stated. `cqa` is set only where A-VAX itself ties the row to a
+# quality attribute; otherwise the row targets its stated failure effect.
+
+- id: RL-01
+  factor: PP-01
+  method: fmea
+  effect: Growth Failure
+  cause: Failure in due to extreme variation in growth paramter (pH, temperature)
+  current_controls: On-line monitoring with automated alarms
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: &t411 [{type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103"}]
+
+- id: RL-02
+  factor: PP-02
+  method: fmea
+  effect: Slight variability in volume of inoculum
+  cause: load cell miscalibration
+  current_controls: depends on load cell or not? Scale check?
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-03
+  factor: PP-03
+  method: fmea
+  effect: "possibility growth inhibition at high concentration; at low slight inpact to growth"
+  cause: Incorrect wieghment
+  current_controls: Documenation
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-04
+  factor: PP-04
+  cqa: CQA-20
+  method: fmea
+  effect: "High: impact to PS structure variability (glucose repeats); low = minimal impact to biomass; lot to lot variability may lead to non-robust productivity or PS structure variability"
+  cause: Incorrect wieghment
+  current_controls: Documenation
+  recommended_actions: Procedural Controls, scale calibration
+  scores: {severity: 9, occurrence: 1, detection: 3}
+  rationale: >-
+    Scores as published in Table 4-11. Linked to CQA-20 because Table 4-8 (p. 99) records an
+    impact of RM 2 on the number of Ps repeat units; A-VAX: "RM 2 had a score of 27 and is a CPP
+    as a result of the significance of the concentration on the PS" (p. 103).
+  evidence: [ST-01, ST-02, ST-03]
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11 and text, p. 103"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99"}
+
+- id: RL-05
+  factor: PP-05
+  method: fmea
+  effect: Change in final biomasl
+  cause: Incorrect weighment
+  current_controls: Documentation, scale calibration
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-06
+  factor: PP-06
+  method: fmea
+  effect: Loss of agaition
+  cause: Mechanical Failure
+  current_controls: Preventative Maintenance, on-line monitoring with alarms
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-07
+  factor: PP-07
+  method: fmea
+  effect: Contamination
+  cause: Loss of back pressure valve control
+  current_controls: Preventative Maintenance, redundant control, on-line monitoring with alarms
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-08
+  factor: PP-08
+  method: fmea
+  effect: Contamination
+  cause: Loss of clean air, used for pressure control
+  current_controls: Preventative Maintenance, on-line monitoring with alarms
+  scores: {severity: 1, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-09
+  factor: PP-09
+  method: fmea
+  effect: "transient: minimal impact to biomass; sustained excursion: growth inhibition"
+  cause: Value failure, probe failure
+  current_controls: On-line monitoring with automated alarms
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-10
+  factor: PP-10
+  method: fmea
+  effect: "transient: minimal impact to biomass; sustained excursion: growth inhibition"
+  cause: Value failure, probe failure, steam and or glycol loss
+  current_controls: On-line monitoring with automated alarms
+  scores: {severity: 9, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-11
+  factor: PP-11
+  cqa: CQA-21
+  method: fmea
+  effect: Cell lysis
+  cause: Incorrect glycerol measurement, insturmentation failre
+  current_controls: on-line monitoring manual hourly recorded offline final sample
+  recommended_actions: Maintian back up instrument
+  scores: {severity: 9, occurrence: 3, detection: 3}
+  rationale: >-
+    Scores as published in Table 4-11. The stated effect is cell lysis, and Table 4-8 (p. 99)
+    records an impact of time to inactivation on % lysis, which is CQA-21.
+  evidence: [ST-01, ST-02]
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11 and text, p. 103"}
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99"}
+
+- id: RL-12
+  factor: PP-12
+  method: fmea
+  effect: Incomplete inactivation / safety
+  cause: Incorrect weighment
+  current_controls: Documentation, scale calibration
+  recommended_actions: In process phenol assay
+  scores: {severity: 9, occurrence: 1, detection: 3}
+  rank: not-CPP
+  rank_override_reason: >-
+    Table 4-11 scores 9 x 1 x 3 = 27, which Table 4-10 classes as CPP. The A-VAX text (p. 104)
+    reaches a different conclusion: "The phenol concentration had a score of 9 due to the safety
+    aspect for completing inactivation, but because it does not have direct quality impact on the
+    product it was not determined to be a CPP." The rank follows the text's stated conclusion; the
+    9 vs 27 discrepancy is in the source.
+  rationale: Scores as published in Table 4-11; classification as stated in the text on p. 104.
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103"}
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.8.1, p. 104, lines 2218-2220"}
+
+- id: RL-13
+  factor: PP-13
+  method: fmea
+  effect: Incomplete Ps release, yeild loss
+  cause: Human error
+  current_controls: Documentation
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411
+
+- id: RL-14
+  factor: PP-14
+  cqa: CQA-11
+  method: fmea
+  effect: Incomplete inactivation / safety
+  cause: Probe failure, temp control loss
+  current_controls: On-line monitoring with automated alarms
+  scores: {severity: 9, occurrence: 1, detection: 1}
+  rationale: >-
+    Scores as published in Table 4-11. Linked to CQA-11 because A-VAX states incubation
+    temperature "was determined to be a CPP because of its impact on the quality attribute Ps
+    size" (p. 104).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103"}
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.8.1, p. 104, lines 2220-2221"}
+
+- id: RL-15
+  factor: PP-15
+  method: fmea
+  effect: Incomplete inactivation / safety
+  cause: Mechanical Failure
+  current_controls: Preventative Maintenance, on-line monitoring with alarms
+  scores: {severity: 3, occurrence: 1, detection: 1}
+  rationale: Scores as published in Table 4-11.
+  sources: *t411

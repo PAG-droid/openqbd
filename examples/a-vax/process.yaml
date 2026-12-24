@@ -1,0 +1,156 @@
+# Part 2: the upstream polysaccharide unit of operation A-VAX selected for QbD analysis,
+# "Production Fermentation/Inactivation" (section 4.3.2, p. 85).
+# Parameters, steps and typical operating ranges are transcribed from Table 4-11 (p. 103),
+# in table order. Classification follows Table 4-8 (p. 99), the FMEA text (pp. 103-104), and,
+# for the remaining rows, Table 4-10 (RPN 1-8 = "Not a CPP", p. 102).
+
+unit_operations:
+  - id: UO-PS-01
+    name: Production fermentation and inactivation (polysaccharide)
+    parameters:
+      - id: PP-01
+        name: Inoculate from seed fermentor
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 40 +/- 8 L
+        sources: &t411 [{type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103; Table 4-10, p. 102"}]
+
+      - id: PP-02
+        name: Media addition
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 800 +/- 40 L
+        sources: *t411
+
+      - id: PP-03
+        name: Complex RM 1 addition
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 16000 +/- 1600 g
+        note: >-
+          Explored in the DOE as concentration of complex RM #1, 18-22 g/L (p. 88).
+          Table 4-8 (p. 99): no impact on repeat units, yield or lysis; "NOT a CPP".
+        sources:
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103"}
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99"}
+
+      - id: PP-04
+        name: Complex RM 2 addition
+        step: 1000L Fermentation
+        classification: CPP
+        normal_operating_range: 8000 +/- 800 g
+        note: >-
+          Explored in the DOE as concentration of complex RM #2, 8-12 g/L (p. 88). OFAT found
+          "a threshold concentration of RM 2 is needed to yield a consistent number of
+          polysaccharide repeat units. This RM 2 value is 10 +/- 2 g/L" (p. 100).
+          Source inconsistency: Table 4-8 (p. 99) classes RM 2 as a "Key Operating Parameter",
+          while sections 4.7 and 4.8 (pp. 101, 103) call it a CPP. Classified CPP here because
+          A-VAX says the FMEA and OFAT "conclusively define their overall criticality" (p. 89).
+        sources:
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11 and text, p. 103"}
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99; sections 4.6-4.7, pp. 100-101"}
+
+      - id: PP-05
+        name: Glycerol addition
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 8000 +/- 800 g
+        sources: *t411
+
+      - id: PP-06
+        name: Agitation
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 100 +/- 20 RPM
+        note: Source inconsistency - Table 4-3 (p. 82) gives production fermentor agitation as 30 +/- 10 RPM.
+        sources: *t411
+
+      - id: PP-07
+        name: Pressure
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: Target 2 PSIG
+        sources: *t411
+
+      - id: PP-08
+        name: Air overlay
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 10 +/- 1 LPM
+        note: Table 4-3 (p. 81) gives 10 +/- 2 LPM.
+        sources: *t411
+
+      - id: PP-09
+        name: pH
+        step: 1000L Fermentation
+        classification: non-critical
+        normal_operating_range: 7 +/- 0.5 units
+        sources: *t411
+
+      - id: PP-10
+        name: Temperature
+        step: 1000L Fermentation
+        classification: unclassified
+        normal_operating_range: 37 C +/- 2 C
+        note: >-
+          RPN 9 falls in Table 4-10's "Potential CPP" band. The A-VAX text does not classify this
+          row; its discussion of a temperature scoring 9 refers to "incubation temperature" (PP-14).
+        sources: *t411
+
+      - id: PP-11
+        name: Inactivation criterion (glycerol concentration)
+        step: 1000L Fermentation
+        classification: CPP
+        normal_operating_range: inactivation 30 minutes (+/- 10 minutes) post glycerol depletion (<0.1 g/L)
+        note: >-
+          Table 4-8 (p. 99) calls this "Time to Inactivation (time post glycerol Depletion)" and
+          classes it CPP; the FMEA text agrees: "The inactivation criterion had the highest RPN
+          score of 81 and is a CPP" (p. 103).
+        sources:
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11 and text, p. 103"}
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99"}
+
+      - id: PP-12
+        name: Phenol concentration
+        step: Phenol Inactivation
+        classification: non-critical
+        normal_operating_range: 0.5 +/- 0.1%
+        note: >-
+          "Because it does not have direct quality impact on the product it was not determined to
+          be a CPP" (p. 104). Source inconsistency: section 4.2.7 (p. 82) states phenol is added to
+          a final concentration of 1% (w/w).
+        sources:
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103; text, p. 104"}
+
+      - id: PP-13
+        name: Incubation time
+        step: Phenol Inactivation
+        classification: non-critical
+        normal_operating_range: 1h +/- 15min
+        note: Section 4.2.7 (p. 82) describes a 90-minute inactivation time.
+        sources: *t411
+
+      - id: PP-14
+        name: Incubation temperature
+        step: Phenol Inactivation
+        classification: CPP
+        normal_operating_range: 37 +/- 2 C
+        note: >-
+          A well-controlled CPP: "determined to be a CPP because of its impact on the quality
+          attribute Ps size" and "classified as a well-controlled CPP" (p. 104); Table 4-8 (p. 99)
+          also lists incubation temperature (35-39 C) as a "Well Controlled CPP".
+        sources:
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-11, p. 103; text, p. 104"}
+          - {type: case-study, ref: A-VAX 2012, locator: "Table 4-8, p. 99"}
+
+      - id: PP-15
+        name: Agitation rate
+        step: Phenol Inactivation
+        classification: non-critical
+        normal_operating_range: 60 +/- 20 RPM
+        sources: *t411
+
+    materials:
+      - id: MA-01
+        name: Complex RM 2, lot-to-lot variability
+        classification: unclassified

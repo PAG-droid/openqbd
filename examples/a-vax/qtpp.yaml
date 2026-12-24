@@ -1,0 +1,64 @@
+# QTPP-01 to QTPP-10: Table 2-4 "QTPP for A-VAX" (pp. 31-32), transcribed.
+# QTPP-11 and QTPP-12: the efficacy and safety endpoints of Table 2-1 "TPP for A-VAX" (p. 28).
+# They are included because A-VAX scores every quality attribute's impact on safety and
+# efficacy (section 2.6, p. 35).
+
+- id: QTPP-01
+  element: Administration
+  target: Easy to administer, 0.5-mL subcutaneous delivery in a healthcare (outpatient) setting using a 1-mL syringe (27G 1/2 inch needle)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-02
+  element: Stability
+  target: 2 years at room-temperature storage or 4 years at 2-8 °C, and 24 hours' physical and chemical stability following reconstitution at 2-8 °C or 8 hours at room temperature (achieves WHO stability requirements)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-03
+  element: Raw materials of biological origin
+  target: No animal- or human-derived products are used in the manufacture of A-VAX
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-04
+  element: Sterility
+  target: Sterile product; the drug substance (Ps-VLP) can be sterile filtered
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-05
+  element: Dose and schedule
+  target: 3 doses (containing 5 mcg each of Ps 1-4 and 50 mcg Ps 5; adsorbed to 300 mcg aluminum adjuvant as Ps-VLPs) administered 2 months apart (preferably 2, 4, and 6 months pediatric vaccine schedule)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-06
+  element: Dosage form
+  target: Lyophilized and reconstituted with standard diluents containing adjuvant; rapid reconstitution profile with viscosity of 1-3 cP
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-07
+  element: Composition
+  target: Sugar, surfactant, buffer (isotonic pH), and Ps-VLP conjugate
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 31"}]
+
+- id: QTPP-08
+  element: Fill volume
+  target: Label volume 0.5 mL filled (actual fill volume will be greater than the label volume to account for losses)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, pp. 31-32"}]
+
+- id: QTPP-09
+  element: Container closure
+  target: Single-dose vial (ISO2R vial, clear, Type I glass), latex-free stopper (13-mm coated stopper) and seal (13-mm aluminum seal with flip-off plastic button)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 32"}]
+
+- id: QTPP-10
+  element: Secondary packaging and shipping
+  target: Allowed shipping-excursion temperature 2-40 °C for 3 days in a carton (10 vials/carton)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-4, p. 32"}]
+
+- id: QTPP-11
+  element: Efficacy (TPP primary endpoint)
+  target: 70% reduction of X. horrificus-confirmed cooties disease within one year after dosing (below 60% is a no go) in the target population
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-1, p. 28"}]
+
+- id: QTPP-12
+  element: Safety (TPP primary endpoint)
+  target: Safe and tolerable as defined by solicited symptoms, adverse events, and serious adverse events (no evidence of enhanced X. horrificus disease)
+  sources: [{type: case-study, ref: A-VAX 2012, locator: "Table 2-1, p. 28"}]
