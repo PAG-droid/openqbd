@@ -1,0 +1,78 @@
+# Glycoconjugate vaccine template: starter quality attributes.
+#
+# Each entry is a candidate quality attribute for polysaccharide-protein conjugate
+# vaccines, with a short rationale and a public source. Entries carry no scores:
+# criticality depends on the product and is set in your own model, with your own
+# scheme. Copy the entries you need into your model's cqas.yaml and add
+# linked_qtpp, scores and product-specific limits there.
+#
+# Primary source for the first entries:
+#   WHO. Recommendations to assure the quality, safety and efficacy of pneumococcal
+#   conjugate vaccines. Annex 3, WHO Technical Report Series No. 977, 2013.
+#   https://www.who.int/publications/m/item/pneumococcal-conjugate-vaccines-annex3-trs-977
+# Page numbers are those printed in the TRS 977 volume.
+#
+# Scope note: TRS 977 Annex 3 is written for pneumococcal conjugates. The attributes
+# below are general to glycoconjugates, but where a statement is pneumococcal-specific
+# (for example a typical numeric range) the rationale says so.
+
+- id: GC-01
+  attribute: Free (unconjugated) polysaccharide
+  category: structure-function      # A-VAX files extent of conjugation here too (CQA-13)
+  test_method: >-
+    Separation of unbound polysaccharide (e.g. hydrophobic chromatography, acid
+    precipitation, carrier-specific antibody precipitation, gel filtration or
+    ultrafiltration), then chemical, immunological or HPAEC assay
+  rationale: >-
+    Only polysaccharide covalently bound to the carrier protein is immunologically
+    important for protection, so unbound polysaccharide dilutes the effective dose.
+    WHO recommends testing each conjugate batch, against limits based on lots shown to
+    be clinically safe and efficacious. Hydrolysis during storage can also reduce the
+    amount of bound polysaccharide, so the attribute is relevant to stability.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.5, pp. 109-110"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.8.1, p. 114"}
+
+- id: GC-02
+  attribute: Polysaccharide to carrier protein ratio
+  category: structure-function
+  test_method: >-
+    Separate assays of polysaccharide and protein, or a direct method such as 1H NMR or
+    HPSEC with dual detection (refractive index and UV)
+  rationale: >-
+    The ratio is a marker of the consistency of the conjugation chemistry, determined
+    for each bulk conjugate batch and kept within the range approved for that conjugate
+    and consistent with clinically effective vaccine. For pneumococcal conjugates WHO
+    gives a typical range of 0.3-3.0, varying with serotype; that range is
+    pneumococcal-specific and should not be copied to other products.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.3, p. 109"}
+
+- id: GC-03
+  attribute: Molecular size distribution of the conjugate
+  category: structure-function
+  test_method: Gel filtration (e.g. Sepharose CL-2B) or HPSEC; dual monitoring can show the ratio across the size distribution
+  rationale: >-
+    Conjugate size is an important parameter for consistency of production and for
+    stability, and specifications should be consistent with lots shown to be
+    immunogenic. Storage hydrolysis can reduce conjugate size. Where sizing the final
+    multivalent product is not feasible, WHO notes it may be done at an intermediate
+    stage before formulation.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.7, p. 110"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.8.1, p. 114"}
+
+- id: GC-04
+  attribute: Residual conjugation reagents and activated functional groups
+  category: impurity
+  test_method: >-
+    Process-specific: colorimetric or chromatographic assays, NMR or LC-MS; or
+    validation of the purification and capping steps
+  rationale: >-
+    Activated groups left after conjugation could react in vivo, and reagents or
+    by-products (e.g. cyanide or EDAC, depending on the chemistry) must be removed.
+    WHO allows either routine testing or process validation to show removal, which makes
+    this a typical candidate for control by validation rather than release testing.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3, p. 108"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.2, p. 108; A.3.3.4, p. 109"}
