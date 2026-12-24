@@ -1,0 +1,10 @@
+# Copyrighted reading material and local notes: never published
+_reading/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
