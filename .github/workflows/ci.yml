@@ -26,6 +26,14 @@ jobs:
         run: pytest -q
       - name: Synthetic example must be clean
         run: openqbd check examples/synthetic-conjugate
+      - name: Built wheel works outside the checkout (bundled schemes)
+        run: |
+          pip install build
+          python -m build --wheel --outdir "$RUNNER_TEMP/dist"
+          python -m venv "$RUNNER_TEMP/wheelenv"
+          "$RUNNER_TEMP/wheelenv/bin/pip" install "$RUNNER_TEMP"/dist/*.whl
+          cp -r examples/synthetic-conjugate "$RUNNER_TEMP/model"
+          cd "$RUNNER_TEMP" && "$RUNNER_TEMP/wheelenv/bin/openqbd" check model
       - name: A-VAX example loads and reports its known gaps
         # Exit code 1 means "gaps found", which is expected for A-VAX; the exact
         # findings are pinned in tests/test_a_vax.py. Exit code 2 (load failure) fails CI.
