@@ -23,5 +23,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/openqbd"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"schemes" = "openqbd/_schemes"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

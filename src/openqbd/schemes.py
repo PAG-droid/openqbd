@@ -3,13 +3,23 @@
 from __future__ import annotations
 
 import math
+from importlib import resources
 from pathlib import Path
 from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
 
-SCHEMES_DIR = Path(__file__).resolve().parents[2] / "schemes"
+# Bundled schemes live in the repository's top-level schemes/ folder. A wheel ships
+# them inside the package as openqbd/_schemes (see pyproject.toml, force-include);
+# a source checkout or editable install reads the repository folder directly.
+_PACKAGED = Path(str(resources.files("openqbd") / "_schemes"))
+_CHECKOUT = Path(__file__).resolve().parents[2] / "schemes"
+
+
+def bundled_scheme_dirs() -> list[Path]:
+    """Folders holding the bundled schemes, packaged copy first."""
+    return [d for d in (_PACKAGED, _CHECKOUT) if d.is_dir()]
 
 
 class Threshold(BaseModel):
@@ -82,8 +92,8 @@ class Scheme(BaseModel):
 
 
 def load_scheme(scheme_id: str, search: list[Path] | None = None) -> Scheme:
-    """Find `<scheme_id>.yaml` in the given folders (default: the bundled schemes/)."""
-    for folder in (search or []) + [SCHEMES_DIR]:
+    """Find `<scheme_id>.yaml` in the given folders, then in the bundled schemes."""
+    for folder in (search or []) + bundled_scheme_dirs():
         path = Path(folder) / f"{scheme_id}.yaml"
         if path.exists():
             return Scheme.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
