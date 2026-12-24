@@ -1,0 +1,47 @@
+name: Propose a quality attribute
+description: Add one quality attribute (CQA candidate) to a platform template, with its rationale and a public source.
+labels: ["domain content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One attribute per issue. Public or synthetic information only. Never confidential company, dossier, grant or contract data.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: For example mRNA-LNP, glycoconjugate, protein subunit + adjuvant, viral vector, live-attenuated.
+    validations:
+      required: true
+  - type: input
+    id: attribute
+    attributes:
+      label: Attribute
+      description: For example "Encapsulation efficiency" or "Free polysaccharide".
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [identity, potency, purity, impurity, safety, quantity, structure-function, stability, other]
+    validations:
+      required: true
+  - type: input
+    id: method
+    attributes:
+      label: Typical test method
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why it matters (rationale)
+      description: A short explanation in your own words of its link to safety or efficacy. Label your own judgement "Editorial:".
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: DOI, guideline or URL, each with a locator (page, table or section).
+    validations:
+      required: true

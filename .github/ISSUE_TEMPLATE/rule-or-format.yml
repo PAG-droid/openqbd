@@ -1,0 +1,28 @@
+name: Propose a checker rule or format change
+description: A new gap the checker should find, or a change to the model format.
+labels: ["design discussion"]
+body:
+  - type: textarea
+    id: gap
+    attributes:
+      label: What gap or limitation
+      description: The break in the QbD chain the rule would catch, or what the format cannot express today.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A real public case (with a source) or a synthetic one that shows the need.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Suggested rule logic or field, and its severity (error, warn or info).
+  - type: textarea
+    id: grounding
+    attributes:
+      label: Grounding
+      description: The ICH guideline or other source the change rests on, if any.

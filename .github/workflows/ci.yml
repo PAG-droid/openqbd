@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Tests
+        run: pytest -q
+      - name: Synthetic example must be clean
+        run: openqbd check examples/synthetic-conjugate
+      - name: A-VAX example loads and reports its known gaps
+        # Exit code 1 means "gaps found", which is expected for A-VAX; the exact
+        # findings are pinned in tests/test_a_vax.py. Exit code 2 (load failure) fails CI.
+        run: |
+          set +e
+          openqbd check examples/a-vax
+          code=$?
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          exit 0
