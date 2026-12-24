@@ -1,0 +1,28 @@
+- id: CS-01
+  type: release-specification
+  controls_cqas: [CQA-01]
+  description: Polysaccharide to protein ratio tested at drug substance release.
+  rationale: Critical attribute with a direct analytical measure; illustrative.
+  sources: &synthetic
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
+
+- id: CS-02
+  type: release-specification
+  controls_cqas: [CQA-02]
+  description: Free polysaccharide tested at release and on stability.
+  rationale: Critical attribute that may change on storage; illustrative.
+  sources: *synthetic
+
+- id: CS-03
+  type: release-specification
+  controls_cqas: [CQA-03]
+  description: Molecular size distribution tested at drug substance release.
+  rationale: Critical attribute; illustrative.
+  sources: *synthetic
+
+- id: CS-04
+  type: parameter-control
+  controls_factors: [PP-01-01, PP-01-02]
+  description: Reaction pH and input ratio held within their proven acceptable ranges.
+  rationale: Both are high-ranked risks to critical attributes; illustrative.
+  sources: *synthetic

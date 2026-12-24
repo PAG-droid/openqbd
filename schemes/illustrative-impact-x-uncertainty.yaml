@@ -1,0 +1,32 @@
+# ILLUSTRATIVE scheme for the examples and tests only.
+# Scales and thresholds are placeholders chosen for readability, NOT taken from
+# A-Mab, A-VAX or any company's procedure. A verified scheme with its published
+# source is tracked as a separate issue.
+id: illustrative-impact-x-uncertainty
+name: Illustrative impact x uncertainty (CQA) with FMEA-style RPN (risk links)
+status: illustrative          # illustrative | verified
+source: null                  # required when status is verified
+
+cqa:
+  factors: [impact, uncertainty]
+  scales:
+    impact: [1, 2, 3, 4, 5]
+    uncertainty: [1, 2, 3, 4, 5]
+  combine: product
+  thresholds:                 # first match from the top wins
+    - {min: 12, label: critical}
+    - {min: 0, label: non-critical}
+  escalate: [critical]        # labels that require a control element (rule QBD001)
+
+risk:
+  factors: [severity, occurrence, detection]
+  scales:
+    severity: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    occurrence: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    detection: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  combine: product
+  thresholds:
+    - {min: 100, label: high}
+    - {min: 40, label: medium}
+    - {min: 0, label: low}
+  escalate: [high]            # labels that require supporting evidence (rule QBD002)

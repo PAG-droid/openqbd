@@ -1,0 +1,8 @@
+# SYNTHETIC example: an invented conjugate vaccine used to demonstrate the format.
+# Nothing here describes a real product, and no value is a real specification.
+id: synthetic-conjugate
+name: Synthetic polysaccharide-protein conjugate vaccine (illustrative)
+modality: glycoconjugate
+stage: early-development
+scoring_scheme: illustrative-impact-x-uncertainty
+data_class: synthetic

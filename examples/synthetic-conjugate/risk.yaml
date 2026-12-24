@@ -1,0 +1,45 @@
+- id: RL-01
+  factor: PP-01-02
+  cqa: CQA-01
+  method: fmea
+  scores: {severity: 8, occurrence: 5, detection: 3}
+  rationale: The input ratio directly sets conjugate composition; illustrative scores.
+  evidence: [ST-01]
+  sources: &synthetic
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
+
+- id: RL-02
+  factor: PP-01-01
+  cqa: CQA-03
+  method: fmea
+  scores: {severity: 7, occurrence: 4, detection: 4}
+  rationale: Reaction pH affects cross-linking and hence conjugate size; illustrative scores.
+  evidence: [ST-01]
+  sources: *synthetic
+
+- id: RL-03
+  factor: MA-01-01
+  cqa: CQA-02
+  method: fmea
+  scores: {severity: 7, occurrence: 3, detection: 3}
+  rationale: Low activation may leave polysaccharide unconjugated; illustrative scores.
+  evidence: []
+  sources: *synthetic
+
+- id: RL-04
+  factor: PP-02-01
+  cqa: CQA-04
+  method: fmea
+  scores: {severity: 5, occurrence: 3, detection: 2}
+  rationale: Diafiltration clears small-molecule reagents; illustrative scores.
+  evidence: [ST-02]
+  sources: *synthetic
+
+- id: RL-05
+  factor: PP-02-01
+  cqa: CQA-02
+  method: fmea
+  scores: {severity: 7, occurrence: 4, detection: 4}
+  rationale: Diafiltration contributes to free polysaccharide removal; illustrative scores.
+  evidence: [ST-02]
+  sources: *synthetic

@@ -1,0 +1,14 @@
+unit_operations:
+  - id: UO-01
+    name: Conjugation
+    parameters:
+      - {id: PP-01-01, name: Reaction pH, classification: CPP}
+      - {id: PP-01-02, name: Polysaccharide to protein input ratio, classification: CPP}
+      - {id: PP-01-03, name: Reaction time, classification: KPP}
+    materials:
+      - {id: MA-01-01, name: Activated polysaccharide - degree of activation, classification: CMA}
+
+  - id: UO-02
+    name: Purification by diafiltration
+    parameters:
+      - {id: PP-02-01, name: Number of diafiltration volumes, classification: CPP}

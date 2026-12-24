@@ -1,0 +1,24 @@
+- id: QTPP-01
+  element: Dosage form and route
+  target: Liquid formulation for intramuscular injection
+  rationale: Typical presentation for conjugate vaccines; chosen for illustration.
+  sources: &synthetic
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
+
+- id: QTPP-02
+  element: Immunogenicity
+  target: Induces functional antibodies against the target polysaccharide
+  rationale: The clinical purpose of a conjugate vaccine.
+  sources: *synthetic
+
+- id: QTPP-03
+  element: Safety
+  target: Acceptable reactogenicity profile
+  rationale: Required for any prophylactic vaccine.
+  sources: *synthetic
+
+- id: QTPP-04
+  element: Shelf life
+  target: Stable through the labelled shelf life at 2-8 °C
+  rationale: Needed for distribution in routine immunisation programmes.
+  sources: *synthetic

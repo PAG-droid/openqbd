@@ -1,0 +1,32 @@
+- id: CQA-01
+  attribute: Polysaccharide to protein ratio
+  category: potency
+  linked_qtpp: [QTPP-02]
+  scores: {impact: 5, uncertainty: 3}
+  rationale: Conjugate composition is expected to influence the immune response; illustrative scores.
+  sources: &synthetic
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
+
+- id: CQA-02
+  attribute: Free (unconjugated) polysaccharide
+  category: purity
+  linked_qtpp: [QTPP-02, QTPP-04]
+  scores: {impact: 4, uncertainty: 4}
+  rationale: Unconjugated polysaccharide does not carry the carrier benefit and may increase on storage; illustrative scores.
+  sources: *synthetic
+
+- id: CQA-03
+  attribute: Molecular size distribution of the conjugate
+  category: potency
+  linked_qtpp: [QTPP-02]
+  scores: {impact: 4, uncertainty: 3}
+  rationale: Conjugate size may affect immunogenicity; illustrative scores.
+  sources: *synthetic
+
+- id: CQA-04
+  attribute: Residual conjugation reagent
+  category: safety
+  linked_qtpp: [QTPP-03]
+  scores: {impact: 3, uncertainty: 2}
+  rationale: Process-related impurity assumed well cleared downstream; illustrative scores.
+  sources: *synthetic

@@ -1,0 +1,17 @@
+- id: ST-01
+  type: doe
+  design: central composite (illustrative)
+  factors: [PP-01-01, PP-01-02, PP-01-03]
+  responses: [CQA-01, CQA-02, CQA-03]
+  outcome: Illustrative only; no results are recorded for a synthetic product.
+  sources:
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
+
+- id: ST-02
+  type: ofat
+  design: one factor at a time (illustrative)
+  factors: [PP-02-01]
+  responses: [CQA-02, CQA-04]
+  outcome: Illustrative only; no results are recorded for a synthetic product.
+  sources:
+    - {type: synthetic, ref: "Illustrative example, not real product data"}
