@@ -35,13 +35,31 @@ platforms rather than replace them.
 2. **A gap checker.** It reads a model and reports breaks in the chain, for
    example a CQA with no control element, a high-risk link with no supporting
    study, or a criticality call with no justification.
-3. **Views.** A traceability map from QTPP to control, risk matrices, and a
-   draft outline of the pharmaceutical development section (CTD 3.2.P.2 /
-   3.2.S.2.6) generated from the model.
-4. **Platform templates**, which grow through contributions. Each is a starter
-   library of CQAs, typical parameters and cited criticality rationale for a
-   modality: mRNA-LNP, glycoconjugate, protein subunit plus adjuvant, viral
+3. **Views.** A traceability map from QTPP to control (Mermaid). Planned: risk
+   matrices, a one-page report, and a draft outline of the pharmaceutical
+   development section (CTD 3.2.P.2 / 3.2.S.2.6) generated from the model.
+4. **Platform templates** (planned, built through contributions). Each is a
+   starter library of CQAs, typical parameters and cited criticality rationale
+   for a modality: mRNA-LNP, glycoconjugate, protein subunit plus adjuvant, viral
    vector, live-attenuated.
+
+## Try it
+
+Requires Python 3.11 or later.
+
+```sh
+git clone https://github.com/PAG-droid/openqbd.git
+cd openqbd
+pip install -e ".[dev]"
+
+openqbd check examples/synthetic-conjugate   # a clean model: 0 errors
+openqbd check examples/a-vax                 # finds 3 real gaps in the published case study
+openqbd trace examples/a-vax                 # Mermaid traceability map
+pytest
+```
+
+`openqbd check` exits 1 when it finds errors, which is expected for the A-VAX example; see
+[examples/a-vax/README.md](examples/a-vax/README.md) for what it finds and why.
 
 ## Worked example: A-VAX
 
@@ -76,7 +94,7 @@ document.
 
 Contributions of domain knowledge are as welcome as code. A good first
 contribution is to add one CQA to a platform template, with its rationale and a
-citation. A CONTRIBUTING guide is to be written; meanwhile see the issues labelled
+citation. See [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled
 `good first issue`.
 
 ## Licence
