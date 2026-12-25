@@ -105,4 +105,6 @@ content are credited through the git history and the CC-BY attribution.
 ## Conduct
 
 Be generous with each other. Critique claims and sources, not people. Contributors
-range from senior regulators to students, and all of them are welcome here.
+range from senior regulators to students, and all of them are welcome here. The full
+[code of conduct](CODE_OF_CONDUCT.md) says what is not acceptable and how to report a
+problem privately.
