@@ -12,3 +12,9 @@ data_class: public-case-study
 # Part 1 covers A-VAX section 2 (QTPP, CQAs); part 2 covers section 4 (upstream
 # polysaccharide: process, FMEA, studies). Part 3 covers section 3 (control strategy).
 # All parts are now present, so not_yet_modelled is empty and every rule runs.
+
+# Lifecycle (Figure 3-2, p. 48): the Round 2 scores in cqas.yaml (Table 2-10) sit at the
+# "Late-stage CQAs / CS" milestone, and the control strategy in control_strategy.yaml is
+# the final one. Figure 3-2 lists attributes reclassified as less critical in the final
+# control strategy; see `reclassified` in cqas.yaml.
+lifecycle: [late-stage, final]
