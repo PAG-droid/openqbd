@@ -1,0 +1,18 @@
+# Key process attributes (format: see docs/model-format.md, "kpas.yaml").
+# A-VAX defines a KPA as a performance attribute that "affects process performance (e.g., yield
+# or duration), but not product quality" (p. 34), and says manufacturers "may decide to include
+# these KPAs in their control strategy" (p. 46).
+
+- id: KPA-01
+  attribute: Polysaccharide yield
+  category: yield
+  classification: key
+  test_method: Hydrolysis of the purified polysaccharide, high-pH HPAEX-PAD
+  rationale: >-
+    A-VAX names Ps yield a key process attribute in the upstream DOE: "Ps yield (key process
+    attributes, referred to as quantity in the cause-effect matrix)" (p. 89). Table 4-8 reports
+    that time to inactivation and incubation temperature impact Ps yield (p. 99).
+  sources:
+    - {type: case-study, ref: A-VAX 2012, locator: "section 2, p. 34 (KPA definition)"}
+    - {type: case-study, ref: A-VAX 2012, locator: "section 3, p. 46"}
+    - {type: case-study, ref: A-VAX 2012, locator: "section 4.4, p. 89; Table 4-8, p. 99"}

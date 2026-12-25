@@ -64,6 +64,23 @@ class CQA(_Strict):
     sources: list[Source] = Field(default_factory=list)
 
 
+class KPA(_Strict):
+    """A key process (performance) attribute: affects process performance, not product quality.
+
+    Kept apart from CQAs so the patient-facing chain stays clear: no QTPP link, no
+    criticality, and rule QBD001 does not apply. Risk links and study responses can target it.
+    """
+
+    id: str
+    attribute: str
+    category: Literal["yield", "throughput", "duration", "process-consistency", "other"]
+    classification: Literal["key", "non-key"] = "key"
+    target: str | None = None          # an acceptable limit, range or distribution, if stated
+    test_method: str | None = None
+    rationale: str | None = None
+    sources: list[Source] = Field(default_factory=list)
+
+
 class Parameter(_Strict):
     id: str
     name: str
@@ -95,13 +112,14 @@ class Process(_Strict):
 class RiskLink(_Strict):
     """One line of a risk assessment: a process input and what it could affect.
 
-    Target either a modelled quality attribute (`cqa`), or, as FMEAs often do, a
-    failure effect stated in words (`effect`), or both.
+    Target a modelled quality attribute (`cqa`) or key process attribute (`kpa`), or, as
+    FMEAs often do, a failure effect stated in words (`effect`); an effect can accompany either.
     """
 
     id: str
     factor: str
     cqa: str | None = None
+    kpa: str | None = None
     effect: str | None = None
     cause: str | None = None
     current_controls: str | None = None
@@ -116,13 +134,15 @@ class RiskLink(_Strict):
 
     @model_validator(mode="after")
     def _has_target(self) -> "RiskLink":
-        if not self.cqa and not self.effect:
-            raise ValueError("a risk link needs a `cqa`, an `effect`, or both")
+        if self.cqa and self.kpa:
+            raise ValueError("a risk link targets a `cqa` or a `kpa`, not both; use two links")
+        if not self.cqa and not self.kpa and not self.effect:
+            raise ValueError("a risk link needs a `cqa`, a `kpa` or an `effect`")
         return self
 
     @property
     def target(self) -> str:
-        return self.cqa or f"effect '{self.effect}'"
+        return self.cqa or self.kpa or f"effect '{self.effect}'"
 
 
 class Study(_Strict):
@@ -130,7 +150,7 @@ class Study(_Strict):
     type: Literal["doe", "ofat", "prior-knowledge", "literature", "platform-data"]
     design: str | None = None
     factors: list[str] = Field(default_factory=list)
-    responses: list[str] = Field(default_factory=list)
+    responses: list[str] = Field(default_factory=list)   # CQA or KPA ids
     outcome: str | None = None
     results_file: str | None = None
     sources: list[Source] = Field(default_factory=list)
@@ -162,6 +182,7 @@ class QbDModel(_Strict):
     product: Product
     qtpp: list[QTPPElement] = Field(default_factory=list)
     cqas: list[CQA] = Field(default_factory=list)
+    kpas: list[KPA] = Field(default_factory=list)
     process: Process = Field(default_factory=Process)
     risk: list[RiskLink] = Field(default_factory=list)
     studies: list[Study] = Field(default_factory=list)

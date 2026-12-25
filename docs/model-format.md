@@ -10,6 +10,7 @@ my-product/
   product.yaml           # identity, modality, development stage, scoring scheme
   qtpp.yaml              # QTPP elements
   cqas.yaml              # quality attributes and their criticality
+  kpas.yaml              # key process attributes (optional): performance, not quality
   process.yaml           # unit operations, parameters, material attributes
   risk.yaml              # links from process inputs to CQAs, with scores
   studies.yaml           # studies (DoE, OFAT, prior knowledge, literature)
@@ -85,6 +86,31 @@ not_yet_modelled: [control_strategy]  # optional: parts deliberately not modelle
   sources: [ ... ]
 ```
 
+## kpas.yaml
+
+Key process attributes affect process performance (yield, throughput, duration), not
+product quality. They live in their own file so the patient-facing chain in `cqas.yaml`
+stays clear (issue #6).
+
+```yaml
+- id: KPA-01
+  attribute: Polysaccharide yield
+  category: yield                 # yield | throughput | duration | process-consistency | other
+  classification: key             # key | non-key (no scoring axis in v0.1)
+  target: ...                     # optional: an acceptable limit, range or distribution
+  test_method: ...                # optional
+  rationale: ...
+  sources: [ ... ]
+```
+
+- A KPA has no QTPP link and no criticality, and QBD001 (critical but uncontrolled) does not
+  apply: KPAs are process commitments, not quality ones.
+- Risk links (`kpa:`) and study `responses` can target a KPA, so its link to the process is
+  traceable. QBD015 warns when a key KPA is the response of no study.
+- A KPA does not link to a CQA in v0.1: a yield-purity trade-off is expressed through the
+  parameters that affect both. KPPs (key process parameters) remain a parameter classification
+  in `process.yaml`. Including KPAs in the control strategy is not modelled yet.
+
 ## process.yaml
 
 ```yaml
@@ -110,7 +136,7 @@ unit_operations:
 ```yaml
 - id: RL-031
   factor: PP-05-02                # a parameter or material id
-  cqa: CQA-07                     # a modelled attribute, and/or
+  cqa: CQA-07                     # a modelled quality attribute, or kpa: KPA-01; and/or
   effect: ...                     # a failure effect in words (FMEA rows often target these)
   cause: ...                      # optional FMEA columns
   current_controls: ...
@@ -130,7 +156,7 @@ unit_operations:
   type: doe                       # doe | ofat | prior-knowledge | literature | platform-data
   design: central composite
   factors: [PP-05-02, PP-05-03]
-  responses: [CQA-07]
+  responses: [CQA-07]             # CQA or KPA ids
   outcome: ...
   results_file: null              # results imported from an external tool, never recomputed here
   sources: [ ... ]
@@ -179,6 +205,7 @@ model.
 | QBD010 | `data_class` missing or not one of the allowed values |
 | QBD011 | A score missing, not on the scheme's scale, or not defined by the scheme |
 | QBD012 | A part declared `not_yet_modelled` actually has content |
+| QBD015 | A key process attribute that is the response of no study (warn) |
 | QBD000 | The model's scoring scheme cannot be found or is invalid (scheme-based rules are then skipped) |
 
 Severities: `error`, `warn`, and `info` (a rule skipped because the model declares the part it
