@@ -55,6 +55,7 @@ pip install -e ".[dev]"
 openqbd check examples/synthetic-conjugate   # a clean model: 0 errors
 openqbd check examples/a-vax                 # finds 3 real gaps in the published case study
 openqbd trace examples/a-vax                 # Mermaid traceability map
+openqbd compare examples/a-vax-transfer      # a fictional tech transfer: does the control strategy hold?
 pytest
 ```
 

@@ -43,3 +43,12 @@ jobs:
           code=$?
           if [ "$code" -ge 2 ]; then exit "$code"; fi
           exit 0
+      - name: Comparability view runs on the fictional transfer
+        # Exit code 1 is expected (the example removes a control on purpose; pinned in
+        # tests/test_variants.py). Exit code 2 (load failure) fails CI.
+        run: |
+          set +e
+          openqbd compare examples/a-vax-transfer
+          code=$?
+          if [ "$code" -ge 2 ]; then exit "$code"; fi
+          exit 0

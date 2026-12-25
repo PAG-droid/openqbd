@@ -1,0 +1,72 @@
+# A FICTIONAL technology transfer of A-VAX to a FICTIONAL regional manufacturer.
+#
+# Everything in this file is invented to exercise the comparability view (issue #13).
+# A-VAX was never transferred; no site, supplier or study below exists. The base model in
+# ../a-vax is transcribed from the public A-VAX case study and is not changed by this file.
+
+id: VAR-01
+name: A-VAX transfer to a regional manufacturer (fictional)
+base: ../a-vax
+site: Regional Biologics (fictional)
+data_class: synthetic
+description: >-
+  The receiving site runs the polysaccharide fermentation at 2000 L instead of 1000 L, sources
+  complex raw material #2 from a regional supplier, and has not yet transferred the protein
+  content assay. Six changes, chosen so the view shows each outcome: changes that need no
+  evidence, a sensitive change backed by a bridging study, a sensitive change with none, and
+  a removal that breaks the control strategy.
+
+changes:
+  - id: CH-01
+    category: scale
+    target: PP-02
+    set: {normal_operating_range: 1600 +/- 80 L}
+    reason: Production fermentor is 2000 L at the receiving site; media volume scaled linearly.
+    sources: &fiction [{type: synthetic, ref: Fictional A-VAX transfer scenario (openqbd issue 13)}]
+
+  - id: CH-02
+    category: equipment
+    target: PP-06
+    set: {normal_operating_range: 80 +/- 20 RPM}
+    reason: Different impeller geometry; range set to match tip speed of the sending site.
+    sources: *fiction
+
+  - id: CH-03
+    category: supplier
+    action: add
+    section: studies
+    element:
+      id: ST-T1
+      type: ofat
+      design: Three lots from the regional supplier against three lots from the current supplier
+      factors: [MA-01]
+      responses: [CQA-20]
+      outcome: Fictional result - no significant difference in Ps repeat units (illustration only).
+      sources: *fiction
+    reason: Bridging study for the raw material supplier change.
+    sources: *fiction
+
+  - id: CH-04
+    category: supplier
+    target: MA-01
+    set: {name: "Complex RM 2 (regional supplier), lot-to-lot variability"}
+    reason: Import lead times make the current supplier impractical for the receiving site.
+    evidence: [ST-T1]
+    sources: *fiction
+
+  - id: CH-05
+    category: operating-range
+    target: PP-11
+    set:
+      normal_operating_range: inactivation 30 minutes (+/- 20 minutes) post glycerol depletion (<0.1 g/L)
+    reason: Glycerol depletion is detected offline at the receiving site, so timing is less precise.
+    sources: *fiction
+
+  - id: CH-06
+    category: test-method
+    action: remove
+    target: CS-15
+    reason: >-
+      The protein content (BCA) assay has not yet been transferred to the receiving site's
+      QC laboratory.
+    sources: *fiction

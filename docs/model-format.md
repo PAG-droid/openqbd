@@ -88,6 +88,60 @@ records this explicitly rather than overwriting the earlier call:
 
 Without a `lifecycle`, a model behaves exactly as before: one state, every rule run once.
 
+## Site variants (tech transfer)
+
+When a process moves to another site, the receiving team and its regulator need to see what
+changed, why, and whether the control strategy still holds. A **variant** records this without
+copying the model: its own folder holds one `variant.yaml`, which names a base model and lists
+the receiving site's changes.
+
+```yaml
+id: VAR-01
+name: A-VAX transfer to a regional manufacturer (fictional)
+base: ../a-vax                       # base model folder, relative to this file
+site: Regional Biologics (fictional)
+data_class: synthetic                # checked by QBD010 on the variant model
+changes:
+  - id: CH-05
+    category: operating-range        # scale | equipment | supplier | operating-range |
+                                     # test-method | specification | facility | other
+    target: PP-11                    # action defaults to modify
+    set: {normal_operating_range: "30 min (+/- 20 min) post glycerol depletion"}
+    reason: Glycerol depletion is detected offline at the receiving site.
+    evidence: []                     # study ids showing comparability (ICH Q5E)
+    sources: [{type: synthetic, ref: Fictional scenario}]
+  - id: CH-06
+    category: test-method
+    action: remove
+    target: CS-15
+    reason: Protein assay not yet transferred.
+    sources: [...]
+  - id: CH-03
+    category: supplier
+    action: add
+    section: studies                 # or qtpp, cqas, risk, control_strategy,
+    element: {id: ST-T1, ...}        # parameters / materials (with unit_operation)
+    reason: ...
+```
+
+- A change can **modify** fields of an element, **add** an element, or **remove** one. It
+  cannot rename an element. An unknown target, a duplicate id or a field the format does not
+  define stops the load, with the change id in the message.
+- `openqbd compare <variant-folder>` checks the base and the variant at the same lifecycle stage
+  (`--stage` to choose), lists the changes with each field's value before and after, and shows
+  the findings that are **new** in the variant, those **resolved** by it, and a count of those
+  unchanged. Every rule re-runs on the variant, so a change's effect on the control strategy is
+  a concrete list rather than a judgement. It exits 1 when the variant adds an error.
+- `openqbd check` and `openqbd trace` accept a variant folder and work on the changed model.
+- Rule QBD014 reviews the changes themselves: each needs a reason and a source, and a change
+  that touches what keeps a critical attribute under control (a CPP, a CMA, a control element
+  covering a critical attribute or the factors it controls, or a critical attribute itself)
+  should cite comparability evidence.
+
+A variant is a separate layer, not a lifecycle stage: either model can be checked at any
+declared stage. ICH Q12 established conditions and post-approval change management protocols
+are not modelled yet.
+
 ## qtpp.yaml
 
 ```yaml
@@ -213,6 +267,7 @@ model.
 | QBD011 | A score missing, not on the scheme's scale, or not defined by the scheme |
 | QBD012 | A part declared `not_yet_modelled` actually has content |
 | QBD013 | Lifecycle integrity: a reclassification with no reason (error) or no source (warn), to a criticality the scheme does not define, or at a stage not in `lifecycle`; a control element at an undeclared stage; a stage listed twice |
+| QBD014 | Variant changes (`variant.yaml` only): a change with no reason (error) or no source (warn); evidence naming an unknown study (error); a change to a CPP, a CMA, a control of a critical attribute or a critical attribute with no comparability evidence (warn) |
 | QBD000 | The model's scoring scheme cannot be found or is invalid (scheme-based rules are then skipped) |
 
 Severities: `error`, `warn`, and `info` (a rule skipped because the model declares the part it
