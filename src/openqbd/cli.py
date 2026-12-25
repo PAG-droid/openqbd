@@ -8,7 +8,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from openqbd.checks import run_checks
+from openqbd.checks import default_stage, run_checks
 from openqbd.loader import LoadError, load_model
 from openqbd.schemes import load_scheme
 from openqbd.views import traceability_mermaid
@@ -20,6 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     check = sub.add_parser("check", help="report breaks in a model's QbD chain")
     check.add_argument("folder")
     check.add_argument("--format", choices=["text", "json"], default="text")
+    check.add_argument("--stage", help="lifecycle stage to check (default: the last one declared)")
     trace = sub.add_parser("trace", help="print a Mermaid traceability diagram")
     trace.add_argument("folder")
     args = parser.parse_args(argv)
@@ -41,13 +42,20 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(traceability_mermaid(model, scheme))
         return 0
 
-    findings = run_checks(model, args.folder)
+    try:
+        findings = run_checks(model, args.folder, stage=args.stage)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     errors = sum(f.severity == "error" for f in findings)
     warns = sum(f.severity == "warn" for f in findings)
     skipped = sum(f.severity == "info" for f in findings)
+    stage = args.stage or default_stage(model)
     if args.format == "json":
         print(json.dumps([asdict(f) for f in findings], indent=2))
     else:
+        if stage:
+            print(f"Lifecycle stage: {stage} (of {', '.join(model.product.lifecycle)})")
         for f in findings:
             print(f.as_text())
         summary = f"{errors} error(s), {warns} warning(s)"

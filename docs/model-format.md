@@ -55,7 +55,38 @@ scoring_scheme: impact-x-uncertainty   # a file in schemes/
 data_class: public-case-study     # public-case-study | synthetic  (anything else is refused)
 not_yet_modelled: [control_strategy]  # optional: parts deliberately not modelled yet;
                                       # rules needing them are skipped and reported as skipped
+lifecycle: [late-stage, final]    # optional: lifecycle stages in order; names are free text
+                                  # (distinct from `stage`, which says where the product is today)
 ```
+
+## Lifecycle stages
+
+Criticality and controls change as knowledge accumulates: an attribute can be critical at
+triage and end with no release specification once data show it does not need one. A model
+records this explicitly rather than overwriting the earlier call:
+
+- **`lifecycle`** in `product.yaml` declares the stages, in order.
+- **`reclassified`** on an attribute changes its criticality from a stage onwards, with a
+  reason and a source. The scores keep their original stage; a reclassification without a
+  reason is itself a finding (QBD013).
+- **`stage`** on a control element limits it to one stage; without it, the element applies at
+  every stage.
+- The checker evaluates **one stage at a time**: the last declared, or `openqbd check --stage <name>`.
+  At that stage an attribute's criticality is its latest reclassification at or before the stage,
+  else its stated or derived criticality, and only controls applying at that stage count.
+
+```yaml
+- id: CQA-08
+  attribute: VLP structure
+  scores: {impact: 8, uncertainty: 5}        # as triaged
+  reclassified:
+    - stage: final
+      criticality: less-critical             # must be a criticality in the scheme
+      reason: "No Release Spec (VLP Assembly)"
+      sources: [{type: case-study, ref: A-VAX 2012, locator: "Figure 3-2, p. 48"}]
+```
+
+Without a `lifecycle`, a model behaves exactly as before: one state, every rule run once.
 
 ## qtpp.yaml
 
@@ -81,6 +112,7 @@ not_yet_modelled: [control_strategy]  # optional: parts deliberately not modelle
   linked_qtpp: [QTPP-03, QTPP-05]
   scores: {impact: 16, uncertainty: 5}   # keys defined by the scoring scheme
   criticality: critical           # derived from scores by the scheme; may be overridden only with rationale
+  reclassified: []                # optional: [{stage, criticality, reason, sources}], see Lifecycle stages
   rationale: ...
   sources: [ ... ]
 ```
@@ -148,6 +180,7 @@ unit_operations:
   description: ...
   acceptance_criterion: ...
   rationale: ...
+  stage: final                    # optional: the lifecycle stage this element belongs to (default: all)
   sources: [ ... ]
 ```
 
@@ -179,6 +212,7 @@ model.
 | QBD010 | `data_class` missing or not one of the allowed values |
 | QBD011 | A score missing, not on the scheme's scale, or not defined by the scheme |
 | QBD012 | A part declared `not_yet_modelled` actually has content |
+| QBD013 | Lifecycle integrity: a reclassification with no reason (error) or no source (warn), to a criticality the scheme does not define, or at a stage not in `lifecycle`; a control element at an undeclared stage; a stage listed twice |
 | QBD000 | The model's scoring scheme cannot be found or is invalid (scheme-based rules are then skipped) |
 
 Severities: `error`, `warn`, and `info` (a rule skipped because the model declares the part it

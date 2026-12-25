@@ -33,6 +33,8 @@ class Finding:
 class Context:
     model: QbDModel
     scheme: Scheme | None
+    # Lifecycle stage being checked; None when the product declares no lifecycle.
+    stage: str | None = None
 
     def file_of(self, element_id: str) -> str:
         return self.model.origin.get(element_id, "?")
@@ -41,10 +43,27 @@ class Context:
         return Finding(rule, severity, element_id, self.file_of(element_id), message)
 
     def cqa_label(self, cqa: CQA) -> str | None:
-        """Effective criticality: the stated value, else the one the scheme derives."""
+        """Effective criticality at the checked stage.
+
+        The latest reclassification at or before the stage wins; otherwise the stated
+        criticality, else the one the scheme derives from the scores.
+        """
+        order = self.model.product.lifecycle
+        if self.stage in order:
+            here = order.index(self.stage)
+            applicable = [r for r in cqa.reclassified if r.stage in order and order.index(r.stage) <= here]
+            if applicable:
+                return max(applicable, key=lambda r: order.index(r.stage)).criticality
         if cqa.criticality:
             return cqa.criticality
         return self.scheme.cqa.label(cqa.scores) if self.scheme else None
+
+    def applies(self, element_stage: str | None) -> bool:
+        """Whether a stage-scoped element counts at the checked stage."""
+        return element_stage is None or self.stage is None or element_stage == self.stage
+
+    def at_stage(self) -> str:
+        return f" at stage '{self.stage}'" if self.stage else ""
 
     def risk_label(self, link: RiskLink) -> str | None:
         if link.rank:
@@ -61,18 +80,19 @@ def qbd001_critical_cqa_without_control(ctx: Context) -> Iterator[Finding]:
     controlled: set[str] = set()
     reported: set[str] = set()
     for el in ctx.model.control_strategy:
-        (reported if el.type == "characterization" else controlled).update(el.controls_cqas)
+        if ctx.applies(el.stage):
+            (reported if el.type == "characterization" else controlled).update(el.controls_cqas)
     for cqa in ctx.model.cqas:
         label = ctx.cqa_label(cqa)
         if label not in ctx.scheme.cqa.escalate or cqa.id in controlled:
             continue
         if cqa.id in reported:
             yield ctx.finding("QBD001", "warn", cqa.id,
-                              f"'{cqa.attribute}' is {label} but is only characterized "
+                              f"'{cqa.attribute}' is {label}{ctx.at_stage()} but is only characterized "
                               "(results reported, no acceptance criterion)")
         else:
             yield ctx.finding("QBD001", "error", cqa.id,
-                              f"'{cqa.attribute}' is {label} but no control element covers it")
+                              f"'{cqa.attribute}' is {label}{ctx.at_stage()} but no control element covers it")
 
 
 def qbd002_high_risk_without_evidence(ctx: Context) -> Iterator[Finding]:
@@ -219,6 +239,47 @@ def qbd012_declared_part_present(ctx: Context) -> Iterator[Finding]:
 
 RULES.append(qbd012_declared_part_present)
 
+
+def qbd013_lifecycle_integrity(ctx: Context) -> Iterator[Finding]:
+    """Reclassifications need a reason, a source and a known stage and label; stages must be declared."""
+    m = ctx.model
+    order = m.product.lifecycle
+    for dup, n in Counter(order).items():
+        if n > 1:
+            yield ctx.finding("QBD013", "error", m.product.id, f"lifecycle stage '{dup}' is listed {n} times")
+
+    def unknown_stage(owner: str, stage: str):
+        if not order:
+            return f"uses stage '{stage}' but the product declares no lifecycle"
+        if stage not in order:
+            return f"uses stage '{stage}', which is not in the lifecycle {order}"
+        return None
+
+    labels = {t.label for t in ctx.scheme.cqa.thresholds} if ctx.scheme else None
+    for cqa in m.cqas:
+        for r in cqa.reclassified:
+            problem = unknown_stage(cqa.id, r.stage)
+            if problem:
+                yield ctx.finding("QBD013", "error", cqa.id, f"reclassification {problem}")
+            if not r.reason:
+                yield ctx.finding("QBD013", "error", cqa.id,
+                                  f"reclassified to '{r.criticality}' at '{r.stage}' with no stated reason")
+            if not r.sources:
+                yield ctx.finding("QBD013", "warn", cqa.id,
+                                  f"reclassification at '{r.stage}' has no source")
+            if labels is not None and r.criticality not in labels:
+                yield ctx.finding("QBD013", "error", cqa.id,
+                                  f"reclassified to '{r.criticality}', which is not a criticality "
+                                  f"in the scheme ({', '.join(sorted(labels))})")
+    for el in m.control_strategy:
+        if el.stage:
+            problem = unknown_stage(el.id, el.stage)
+            if problem:
+                yield ctx.finding("QBD013", "error", el.id, f"control element {problem}")
+
+
+RULES.append(qbd013_lifecycle_integrity)
+
 # Rules that only make sense once a part of the model exists.
 REQUIRES: dict[Rule, str] = {
     qbd001_critical_cqa_without_control: "control_strategy",
@@ -227,12 +288,25 @@ REQUIRES: dict[Rule, str] = {
 }
 
 
-def run_checks(model: QbDModel, model_folder: str | Path | None = None) -> list[Finding]:
+def default_stage(model: QbDModel) -> str | None:
+    """The stage checked when none is requested: the last declared lifecycle stage."""
+    return model.product.lifecycle[-1] if model.product.lifecycle else None
+
+
+def run_checks(model: QbDModel, model_folder: str | Path | None = None,
+               stage: str | None = None) -> list[Finding]:
     """Run every rule. A missing scheme is itself reported, and scheme-based rules are skipped.
 
     Rules needing a part the product declares `not_yet_modelled` are skipped, and each
     skip is reported as an `info` finding so an incomplete model is never mistaken for a clean one.
+
+    `stage` selects the lifecycle stage to evaluate (default: the last declared one).
+    It must be one of the product's `lifecycle` stages.
     """
+    if stage is None:
+        stage = default_stage(model)
+    elif stage not in model.product.lifecycle:
+        raise ValueError(f"stage '{stage}' is not in the product's lifecycle {model.product.lifecycle}")
     findings: list[Finding] = []
     search = [Path(model_folder), Path(model_folder) / "schemes"] if model_folder else []
     try:
@@ -241,7 +315,7 @@ def run_checks(model: QbDModel, model_folder: str | Path | None = None) -> list[
         scheme = None
         findings.append(Finding("QBD000", "error", model.product.id, "product.yaml",
                                 f"scoring scheme unusable: {exc}"))
-    ctx = Context(model, scheme)
+    ctx = Context(model, scheme, stage)
     pending = set(model.product.not_yet_modelled)
     for rule in RULES:
         needed = REQUIRES.get(rule)
