@@ -1,4 +1,4 @@
-"""Command line: `openqbd check <folder>` and `openqbd trace <folder>`."""
+"""Command line: `openqbd check`, `openqbd trace` and `openqbd report`, each on a model folder."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from openqbd.checks import run_checks
 from openqbd.loader import LoadError, load_model
+from openqbd.report import report_markdown
 from openqbd.schemes import load_scheme
 from openqbd.views import traceability_mermaid
 
@@ -22,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--format", choices=["text", "json"], default="text")
     trace = sub.add_parser("trace", help="print a Mermaid traceability diagram")
     trace.add_argument("folder")
+    report = sub.add_parser("report", help="print a one-page Markdown report of a model")
+    report.add_argument("folder")
     args = parser.parse_args(argv)
 
     try:
@@ -32,13 +35,16 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {p}", file=sys.stderr)
         return 2
 
-    if args.command == "trace":
+    if args.command in ("trace", "report"):
         folder = Path(args.folder)
         try:
             scheme = load_scheme(model.product.scoring_scheme, [folder, folder / "schemes"])
         except (FileNotFoundError, ValueError):
-            scheme = None  # the diagram still renders, without derived ranks
-        sys.stdout.write(traceability_mermaid(model, scheme))
+            scheme = None  # the view still renders, without derived criticality or ranks
+        if args.command == "trace":
+            sys.stdout.write(traceability_mermaid(model, scheme))
+        else:
+            sys.stdout.write(report_markdown(model, scheme, run_checks(model, args.folder)))
         return 0
 
     findings = run_checks(model, args.folder)
