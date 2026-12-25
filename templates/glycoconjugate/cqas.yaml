@@ -76,3 +76,138 @@
   sources:
     - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3, p. 108"}
     - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.2, p. 108; A.3.3.4, p. 109"}
+
+- id: GC-05
+  attribute: Identity of each polysaccharide and carrier protein
+  category: identity
+  test_method: >-
+    Serological methods (e.g. countercurrent immunoelectrophoresis) and/or 1H or 13C NMR
+    on the purified polysaccharide; a serological test with polysaccharide-specific
+    antibodies on the final product
+  rationale: >-
+    WHO asks for an identity test at three points: the purified polysaccharide, each
+    monovalent bulk conjugate, and the final product, where all intended polysaccharides
+    and carrier proteins must be shown present. Where other polysaccharides or conjugates
+    are made on the same site, the method must be shown to tell them apart. Because
+    conjugation chemistry can strip labile substituents, an explicit identity test on the
+    conjugated polysaccharide is needed unless the characterization tests already reveal
+    structural change.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.6.1, p. 101"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3, p. 108; A.3.3.1, p. 108"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.6.1, p. 111"}
+
+- id: GC-06
+  attribute: Polysaccharide content per dose
+  category: quantity
+  test_method: >-
+    Product-specific quantitative assay per polysaccharide, chromatographic or serological
+    (e.g. rate nephelometry, ELISA inhibition)
+  rationale: >-
+    The amount of each polysaccharide in the final container must be within the agreed
+    specification. WHO notes that serotype-by-serotype assays in a multivalent product can
+    be complex, and that a national control laboratory may be authorized to measure total
+    polysaccharide instead. Editorial: a model should record which of the two a control
+    element uses.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.6.3, pp. 111-112"}
+
+- id: GC-07
+  attribute: Conjugated and unconjugated carrier protein
+  category: quantity
+  test_method: Validated protein assay; HPLC or capillary electrophoresis for conjugated vs unconjugated protein
+  rationale: >-
+    The protein content of each conjugate batch must meet the product's limits, and each
+    batch should be tested for conjugated and unbound protein. Editorial: the protein-side
+    counterpart of free polysaccharide (GC-01).
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.6, p. 110"}
+
+- id: GC-08
+  attribute: Polysaccharide composition, including labile substituents such as O-acetyl groups
+  category: structure-function
+  test_method: >-
+    Wet-chemical colorimetric assays (nitrogen, phosphorus, uronic acid, hexosamine,
+    methyl pentose, O-acetyl), HPAEC-PAD of hydrolysates, or quantitative 1H NMR
+  rationale: >-
+    Composition gives information on the purity and identity of the purified
+    polysaccharide and on specific impurities such as pneumococcal C-polysaccharide.
+    WHO also warns that conjugation conditions can remove labile substituents from the
+    polysaccharide chain. Editorial: substituents such as O-acetyl groups can form part of
+    the epitope, so where they matter the attribute is worth following through
+    conjugation, not only at the purified polysaccharide.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.6.2, pp. 101-102"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3, p. 108"}
+
+- id: GC-09
+  attribute: Molecular size of the purified and of the modified polysaccharide
+  category: structure-function
+  test_method: >-
+    Gel filtration (e.g. Sepharose CL-4B or CL-6B) or HPSEC with refractive index,
+    alone or with light scattering (MALLS); for modified polysaccharide, a correlated
+    method such as viscosity may show consistency
+  rationale: >-
+    Size of the purified polysaccharide indicates manufacturing consistency, shown by
+    process validation or by measuring each lot. After size reduction and activation,
+    WHO asks for the size distribution to be specified per polysaccharide with
+    consistency limits, because size may affect the reproducibility of conjugation.
+    Editorial: an intermediate attribute, likely to feed conjugate size (GC-03) and ratio
+    (GC-02); link it with linked_cqas in your model.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.6.7, p. 103"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.7.3, p. 104"}
+
+- id: GC-10
+  attribute: Extent of polysaccharide modification (degree of activation)
+  category: structure-function
+  test_method: Chemistry-specific assay of the activated polysaccharide, or process validation
+  rationale: >-
+    The manufacturer must show that the degree of modification is consistent, either by
+    testing each batch or by validating the process. Depending on the chemistry, WHO
+    accepts consistency shown through process validation or through the characteristics
+    of lots with adequate clinical safety and immunogenicity, so this is another candidate
+    for control by validation.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.7.2, p. 104"}
+
+- id: GC-11
+  attribute: Protein and nucleic acid impurities in the purified polysaccharide
+  category: impurity
+  test_method: Lowry (BSA reference) or another validated protein assay; UV absorbance at 260 nm for nucleic acid
+  rationale: >-
+    WHO gives typical limits for pneumococcal polysaccharides of not more than 3% protein
+    by weight (varying with serotype, and agreed with the regulator) and not more than 2%
+    nucleic acid by weight, with assays sensitive enough to detect those levels. The
+    numbers are pneumococcal-specific; other polysaccharides need their own limits.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.6.4, p. 102"}
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.1.6.5, pp. 102-103"}
+
+- id: GC-12
+  attribute: Carrier protein purity and identity
+  category: purity
+  test_method: >-
+    Serological identity; SDS-PAGE, isoelectric focusing, HPLC, amino acid analysis or
+    sequencing, circular dichroism, fluorescence, peptide mapping, mass spectrometry
+  rationale: >-
+    The carrier must be safe and, in the conjugate, elicit a T-cell-dependent response
+    to the polysaccharide. WHO's examples: tetanus or diphtheria toxoid of high purity
+    meeting the WHO requirements; CRM197 with purity above 90%, distinguishable from
+    active toxin when made in the same facility; protein D released with identity and
+    purity tests.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.2.2, p. 107"}
+
+- id: GC-13
+  attribute: Absence of specific toxicity of the carrier protein
+  category: safety
+  test_method: Specific toxicity test on the bulk conjugate, or process validation
+  rationale: >-
+    Where the carrier is a toxoid (tetanus or diphtheria), the bulk conjugate should be
+    tested for absence of the carrier's specific toxicity; WHO allows this to be shown
+    through validation of the production process instead. WHO says "where appropriate";
+    Editorial: whether it applies to a non-toxoid carrier is a product decision to record
+    with its reason.
+  sources:
+    - {type: guideline, ref: WHO TRS 977 Annex 3 (2013), locator: "A.3.3.9, pp. 110-111"}
