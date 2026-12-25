@@ -1,0 +1,6 @@
+unit_operations:
+  - id: UO-01
+    name: Adsorption to aluminium hydroxide
+    parameters:
+      - {id: PP-01-01, name: Adsorption pH, classification: CPP}
+      - {id: PP-01-02, name: Mixing time, classification: non-critical}

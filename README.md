@@ -61,6 +61,9 @@ pytest
 `openqbd check` exits 1 when it finds errors, which is expected for the A-VAX example; see
 [examples/a-vax/README.md](examples/a-vax/README.md) for what it finds and why.
 
+**New to it?** The [tutorial](docs/tutorial.md) builds a small synthetic vaccine model step by
+step in about 30 minutes, showing what the checker catches at each step.
+
 ## Worked example: A-VAX
 
 The first worked example reproduces **A-VAX: Applying Quality by Design to

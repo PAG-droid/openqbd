@@ -1,0 +1,7 @@
+# SYNTHETIC tutorial product. Nothing here describes a real vaccine.
+id: tutorial-subunit
+name: Tutorial protein subunit vaccine (synthetic)
+modality: protein-subunit
+stage: early-development
+scoring_scheme: illustrative-impact-x-uncertainty
+data_class: synthetic
