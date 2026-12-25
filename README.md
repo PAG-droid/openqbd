@@ -1,5 +1,7 @@
 # OpenQbD: Quality by Design as code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642188.svg)](https://doi.org/10.5281/zenodo.25642188)
+
 > **Status: early draft (v0.1 format).** Expect breaking changes until v1.
 
 OpenQbD is an open tool for building, checking and sharing the Quality by Design
@@ -100,6 +102,13 @@ Contributions of domain knowledge are as welcome as code. A good first
 contribution is to add one CQA to a platform template, with its rationale and a
 citation. See [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled
 `good first issue`.
+
+## Citing OpenQbD
+
+Cite the software with its Zenodo DOI,
+[10.5281/zenodo.25642188](https://doi.org/10.5281/zenodo.25642188). That DOI always points
+to the latest version; each release also has its own DOI on Zenodo. GitHub's "Cite this
+repository" button gives the same reference from [CITATION.cff](CITATION.cff).
 
 ## Licence
 
