@@ -9,6 +9,7 @@ abstract: >-
 authors:
   - family-names: Gilbert
     given-names: Philippe-Alexandre
+    orcid: "https://orcid.org/0000-0002-2286-8324"
 version: 0.2.1
 date-released: 2026-12-25
 doi: 10.5281/zenodo.25642188
