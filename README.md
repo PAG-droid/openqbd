@@ -35,8 +35,8 @@ platforms rather than replace them.
 2. **A gap checker.** It reads a model and reports breaks in the chain, for
    example a CQA with no control element, a high-risk link with no supporting
    study, or a criticality call with no justification.
-3. **Views.** A traceability map from QTPP to control (Mermaid). Planned: risk
-   matrices, a one-page report, and a draft outline of the pharmaceutical
+3. **Views.** A traceability map from QTPP to control (Mermaid) and a one-page
+   Markdown report. Planned: risk matrices and a draft outline of the pharmaceutical
    development section (CTD 3.2.P.2 / 3.2.S.2.6) generated from the model.
 4. **Platform templates** (planned, built through contributions). Each is a
    starter library of CQAs, typical parameters and cited criticality rationale
@@ -55,6 +55,7 @@ pip install -e ".[dev]"
 openqbd check examples/synthetic-conjugate   # a clean model: 0 errors
 openqbd check examples/a-vax                 # finds 3 real gaps in the published case study
 openqbd trace examples/a-vax                 # Mermaid traceability map
+openqbd report examples/a-vax > a-vax.md     # one-page Markdown report for non-YAML readers
 pytest
 ```
 
