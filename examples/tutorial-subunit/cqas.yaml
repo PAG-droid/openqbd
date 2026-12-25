@@ -1,0 +1,24 @@
+- id: CQA-01
+  attribute: Antigen content
+  category: potency
+  linked_qtpp: [QTPP-01]
+  scores: {impact: 5, uncertainty: 3}
+  rationale: Too little antigen may not protect; illustrative scores.
+  sources: &synthetic
+    - {type: synthetic, ref: "Tutorial example, not real product data"}
+
+- id: CQA-02
+  attribute: Antigen adsorption to aluminium
+  category: structure-function
+  linked_qtpp: [QTPP-01, QTPP-03]
+  scores: {impact: 4, uncertainty: 3}
+  rationale: Adsorption is thought to support the adjuvant effect; illustrative scores.
+  sources: *synthetic
+
+- id: CQA-03
+  attribute: Host cell protein
+  category: impurity
+  linked_qtpp: [QTPP-02]
+  scores: {impact: 3, uncertainty: 2}
+  rationale: Process impurity expected to be well cleared; illustrative scores.
+  sources: *synthetic
