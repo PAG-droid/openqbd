@@ -9,7 +9,7 @@ abstract: >-
 authors:
   - family-names: Gilbert
     given-names: Philippe-Alexandre
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-25
 license: Apache-2.0
 repository-code: "https://github.com/PAG-droid/openqbd"
