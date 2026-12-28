@@ -93,7 +93,7 @@ def qbd003_score_without_rationale(ctx: Context) -> Iterator[Finding]:
 
 def qbd004_rationale_without_source(ctx: Context) -> Iterator[Finding]:
     m = ctx.model
-    for el in [*m.qtpp, *m.cqas, *m.risk, *m.control_strategy]:
+    for el in [*m.qtpp, *m.cqas, *m.kpas, *m.risk, *m.control_strategy]:
         if (el.rationale or "").strip() and not el.sources:
             yield ctx.finding("QBD004", "warn", el.id, "rationale given with no source")
 
@@ -116,7 +116,7 @@ def qbd006_cqa_without_qtpp(ctx: Context) -> Iterator[Finding]:
 def qbd007_id_integrity(ctx: Context) -> Iterator[Finding]:
     m = ctx.model
     all_ids = ([m.product.id] + [e.id for e in m.qtpp] + [e.id for e in m.cqas]
-               + [u.id for u in m.process.unit_operations]
+               + [e.id for e in m.kpas] + [u.id for u in m.process.unit_operations]
                + [p.id for p in m.parameters()] + [x.id for x in m.materials()]
                + [e.id for e in m.risk] + [e.id for e in m.studies] + [e.id for e in m.control_strategy])
     for dup, n in Counter(all_ids).items():
@@ -125,6 +125,7 @@ def qbd007_id_integrity(ctx: Context) -> Iterator[Finding]:
 
     qtpp = {e.id for e in m.qtpp}
     cqas = {e.id for e in m.cqas}
+    kpas = {e.id for e in m.kpas}
     factors = {p.id for p in m.parameters()} | {x.id for x in m.materials()}
     studies = {s.id for s in m.studies}
 
@@ -140,10 +141,12 @@ def qbd007_id_integrity(ctx: Context) -> Iterator[Finding]:
         yield from dangling(r.id, "factor", [r.factor], factors, "parameter or material")
         if r.cqa:
             yield from dangling(r.id, "cqa", [r.cqa], cqas, "CQA")
+        if r.kpa:
+            yield from dangling(r.id, "kpa", [r.kpa], kpas, "KPA")
         yield from dangling(r.id, "evidence", r.evidence, studies, "study")
     for s in m.studies:
         yield from dangling(s.id, "factors", s.factors, factors, "parameter or material")
-        yield from dangling(s.id, "responses", s.responses, cqas, "CQA")
+        yield from dangling(s.id, "responses", s.responses, cqas | kpas, "CQA or KPA")
     for el in m.control_strategy:
         yield from dangling(el.id, "controls_cqas", el.controls_cqas, cqas, "CQA")
         yield from dangling(el.id, "controls_factors", el.controls_factors, factors, "parameter or material")
@@ -219,11 +222,25 @@ def qbd012_declared_part_present(ctx: Context) -> Iterator[Finding]:
 
 RULES.append(qbd012_declared_part_present)
 
+
+# QBD013 and QBD014 are reserved by open work (lifecycle stages #7, site variants #13).
+def qbd015_kpa_not_measured(ctx: Context) -> Iterator[Finding]:
+    """A key process attribute that no study measures: its link to the process is unexamined."""
+    measured = {r for s in ctx.model.studies for r in s.responses}
+    for k in ctx.model.kpas:
+        if k.classification == "key" and k.id not in measured:
+            yield ctx.finding("QBD015", "warn", k.id,
+                              f"key process attribute '{k.attribute}' is the response of no study")
+
+
+RULES.append(qbd015_kpa_not_measured)
+
 # Rules that only make sense once a part of the model exists.
 REQUIRES: dict[Rule, str] = {
     qbd001_critical_cqa_without_control: "control_strategy",
     qbd002_high_risk_without_evidence: "studies",
     qbd005_cpp_not_in_risk: "risk",
+    qbd015_kpa_not_measured: "studies",
 }
 
 

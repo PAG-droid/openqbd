@@ -5,11 +5,11 @@
   type: doe
   design: Multivariable central composite design
   factors: [PP-03, PP-04, PP-11, PP-14]
-  responses: [CQA-20, CQA-11, CQA-21]
+  responses: [CQA-20, CQA-11, CQA-21, KPA-01]
   outcome: >-
     Factors explored: RM #1 18-22 g/L, RM #2 8-12 g/L, time to inactivation -30 to 150 minutes,
     incubation temperature 35-39 C (p. 88). Ps yield, a key process attribute, was also a
-    response but is not modelled as a quality attribute here. Summary of impacts (Table 4-8):
+    response (KPA-01). Summary of impacts (Table 4-8):
     RM 1 no impact; RM 2 impacts the number of Ps repeat units; time to inactivation and
     incubation temperature impact Ps yield and % lysis. The DOE found "no significant
     interactions among the parameters" (p. 100).

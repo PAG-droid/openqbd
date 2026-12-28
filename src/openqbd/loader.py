@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from openqbd.model import (
     CQA,
+    KPA,
     ControlElement,
     Process,
     Product,
@@ -24,6 +25,7 @@ _FILES: dict[str, tuple[str, type, bool]] = {
     "product.yaml": ("product", Product, False),
     "qtpp.yaml": ("qtpp", QTPPElement, True),
     "cqas.yaml": ("cqas", CQA, True),
+    "kpas.yaml": ("kpas", KPA, True),
     "process.yaml": ("process", Process, False),
     "risk.yaml": ("risk", RiskLink, True),
     "studies.yaml": ("studies", Study, True),

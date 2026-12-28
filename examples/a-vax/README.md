@@ -138,8 +138,12 @@ moves them is caught.
 ## Format limits found while modelling part 2
 
 - **Key process attributes.** Ps yield is a response of the DOE and a "key process attribute"
-  in A-VAX, but format v0.1 only models quality attributes, so yield appears only in the study
-  outcome text. Proposed starter issue: model performance attributes (KPAs) alongside CQAs.
+  in A-VAX. Format v0.1 first modelled only quality attributes; issue #6 added `kpas.yaml`, and
+  yield is now KPA-01, a response of ST-01.
+  Source inconsistency: section 4.4.3 (p. 95) also calls % lysis "a key process attribute and
+  measure of overall process performance", while p. 89 ties it to Ps length and the potency
+  CQA, and Table 3-8 (p. 62) lists it among the attributes the control strategy covers. It stays
+  CQA-21 here.
 - **One target per risk row.** Table 4-8 shows a parameter can affect several attributes;
   those links are carried by the study responses, not by the FMEA rows.
 
