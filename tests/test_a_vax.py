@@ -9,17 +9,26 @@ from openqbd.schemes import load_scheme
 AVAX = Path(__file__).resolve().parents[1] / "examples" / "a-vax"
 
 
-def test_a_vax_findings_are_exactly_the_published_gaps():
-    # With section 3 modelled, the checker finds three critical attributes that
-    # A-VAX's own control strategy leaves without an acceptance criterion
-    # (README, "What the checker finds").
+def test_a_vax_findings_at_final_stage():
+    # Default stage is the last in the lifecycle, "final". VLP structure (CQA-08) and
+    # adsorption (CQA-18) are reclassified less critical there, with reasons (Figure 3-2).
     model = load_model(AVAX)
     findings = run_checks(model, AVAX)
     got = sorted((f.rule, f.severity, f.element) for f in findings)
     assert got == [
-        ("QBD001", "error", "CQA-08"),   # VLP structure: no release spec (Figure 3-2)
-        ("QBD001", "error", "CQA-09"),   # Ps/VLP/adjuvant ratio: only in Table 3-15
+        ("QBD001", "error", "CQA-09"),   # Ps/VLP/adjuvant ratio: only in Table 3-15, no reason given
         ("QBD001", "warn", "CQA-10"),    # VLP epitopes: characterization only (Table 3-14)
+    ]
+
+
+def test_a_vax_findings_at_late_stage_are_the_original_three():
+    # At the late-stage milestone (Table 2-10 scores), no reclassification applies yet.
+    model = load_model(AVAX)
+    got = sorted((f.rule, f.severity, f.element) for f in run_checks(model, AVAX, stage="late-stage"))
+    assert got == [
+        ("QBD001", "error", "CQA-08"),   # VLP structure
+        ("QBD001", "error", "CQA-09"),   # Ps/VLP/adjuvant ratio
+        ("QBD001", "warn", "CQA-10"),    # VLP epitopes
     ]
 
 

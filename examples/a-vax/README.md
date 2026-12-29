@@ -81,8 +81,9 @@ methods and every score. Criticality is not typed in; the verified scheme derive
 peptidoglycan level as **borderline** (8 × 3 = 24). That matches A-VAX's own bands: 24 sits in the
 "borderline (10-24)" band that "require[s] further evaluation and discussion".
 
-With the control strategy in place, every rule runs. The checker reports **two errors and
-one warning**. All three are real features of the source, not transcription faults:
+With the control strategy in place, every rule runs. Judged against the Round 2 scores alone
+(the `late-stage` stage below), the checker reports **two errors and one warning**. All three
+are real features of the source, not transcription faults:
 
 | Finding | Attribute | Why |
 |---|---|---|
@@ -91,11 +92,22 @@ one warning**. All three are real features of the source, not transcription faul
 | QBD001 warning | CQA-10 VLP linear and conformational epitopes, severity 40 | Covered only by Table 3-14, "Additional Release Tests for characterization, Not Registered": results are reported with no acceptance criterion. |
 
 So OpenQbD makes visible what the document leaves implicit: attributes were reclassified
-over the lifecycle (Figure 3-2) without new scores. Format v0.1 has no lifecycle stage, so
-it cannot record "critical at Round 2, less critical at final control strategy". The design
-notes propose `lifecycle.yaml` for v0.2, and this example is its first test case. The test
-suite pins these three findings exactly, so any change to the example or the rules that
-moves them is caught.
+over the lifecycle (Figure 3-2) without new scores.
+
+**With lifecycle stages (issue #7).** The model now declares `lifecycle: [late-stage, final]`
+and records the two reclassifications Figure 3-2 states, VLP structure (read as "VLP Assembly";
+editorial) and adsorption, each with its reason and source. The checker evaluates one stage at
+a time:
+
+| Stage | Findings |
+|---|---|
+| `final` (default) | CQA-09 error, CQA-10 warning. VLP structure is reclassified with its reason, so it is no longer reported. |
+| `late-stage` (`--stage late-stage`) | CQA-08, CQA-09 errors, CQA-10 warning: the three findings above. |
+
+CQA-09 stays at both stages, and rightly so: A-VAX targets the test for removal but never says
+why the attribute stops being critical. The control strategy elements carry no `stage`, so they
+apply at both stages; A-VAX's earlier, interim control strategies are not modelled. The test
+suite pins the findings at both stages.
 
 ## Observations on the source (for discussion, not corrections)
 
@@ -145,9 +157,10 @@ moves them is caught.
 
 ## Format limits found while modelling part 3
 
-- **No lifecycle stage.** Criticality and controls change between early and final control
-  strategy (Tables 3-2–3-7, Figure 3-2). v0.1 holds one state, so the final control strategy
-  sits beside Round 2 scores. This produces the CQA-08 and CQA-09 findings above.
+- **No lifecycle stage** (addressed by issue #7). Criticality and controls change between early
+  and final control strategy (Tables 3-2–3-7, Figure 3-2). v0.1 held one state, so the final
+  control strategy sat beside Round 2 scores. Lifecycle stages now record the reclassifications
+  Figure 3-2 states; see "With lifecycle stages" above.
 - **No per-stage criteria.** One registered test carries different limits at PS, VLP, DS,
   DPLyo and DP/Diluent. v0.1 has one `acceptance_criterion` string per element, so the
   stages are written into that string.

@@ -87,6 +87,14 @@
   test_method: Cryo-TEM
   linked_qtpp: [QTPP-11, QTPP-12]
   scores: {impact: 8, uncertainty: 5}
+  reclassified:
+    - stage: final
+      criticality: less-critical
+      reason: >-
+        Figure 3-2 lists "No Release Spec (VLP Assembly)" among the less critical QAs of the
+        final control strategy. A-VAX gives no new scores. Editorial: "VLP Assembly" is read
+        as this attribute, VLP structure.
+      sources: [{type: case-study, ref: A-VAX 2012, locator: "Figure 3-2, p. 48"}]
   rationale: Scores as published; no per-attribute rationale is given in A-VAX section 2.
   sources: *table210
 
@@ -195,6 +203,16 @@
   test_method: mAb-based ELISA (adsorbed)
   linked_qtpp: [QTPP-11, QTPP-12]
   scores: {impact: 25, uncertainty: 5}
+  reclassified:
+    - stage: final
+      criticality: less-critical
+      reason: >-
+        Figure 3-2 lists "No Release Spec (Adsorption)" among the less critical QAs of the
+        final control strategy, in line with the p. 42 note that adsorption may be removed
+        from the release specification. A-VAX gives no new scores.
+      sources:
+        - {type: case-study, ref: A-VAX 2012, locator: "Figure 3-2, p. 48"}
+        - {type: case-study, ref: A-VAX 2012, locator: "p. 42, lines 898-900"}
   rationale: >-
     Scores as published. A-VAX discusses adjusting this attribute's interpretation if
     literature on a licensed vaccine links adsorption to clinical performance (p. 37), and

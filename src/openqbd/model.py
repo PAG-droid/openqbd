@@ -34,6 +34,11 @@ class Product(_Strict):
     # as skipped, never silently.
     not_yet_modelled: list[Literal["process", "risk", "studies", "control_strategy"]] = Field(
         default_factory=list)
+    # Lifecycle stages, in order (e.g. [early, late-stage, final]). Names are free text.
+    # Attributes can be reclassified at a later stage and control elements can belong to
+    # one stage; the checker evaluates one stage at a time (the last, by default).
+    # Distinct from `stage` above, which says where the product is today.
+    lifecycle: list[str] = Field(default_factory=list)
 
 
 class QTPPElement(_Strict):
@@ -41,6 +46,15 @@ class QTPPElement(_Strict):
     element: str
     target: str
     rationale: str | None = None
+    sources: list[Source] = Field(default_factory=list)
+
+
+class Reclassification(_Strict):
+    """A change of criticality from a lifecycle stage onwards, with its reason and source."""
+
+    stage: str
+    criticality: str
+    reason: str | None = None
     sources: list[Source] = Field(default_factory=list)
 
 
@@ -60,6 +74,8 @@ class CQA(_Strict):
     scores: dict[str, float] = Field(default_factory=dict)
     criticality: str | None = None
     criticality_override_reason: str | None = None
+    # Criticality from a later lifecycle stage onwards; scores keep their original stage.
+    reclassified: list[Reclassification] = Field(default_factory=list)
     rationale: str | None = None
     sources: list[Source] = Field(default_factory=list)
 
@@ -153,6 +169,8 @@ class ControlElement(_Strict):
     description: str
     acceptance_criterion: str | None = None
     rationale: str | None = None
+    # Lifecycle stage this element belongs to; None means every stage.
+    stage: str | None = None
     sources: list[Source] = Field(default_factory=list)
 
 
