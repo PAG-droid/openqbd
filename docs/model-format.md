@@ -72,6 +72,8 @@ records this explicitly rather than overwriting the earlier call:
 - **`stage`** on a control element limits it to one stage; without it, the element applies at
   every stage.
 - The checker evaluates **one stage at a time**: the last declared, or `openqbd check --stage <name>`.
+  `openqbd report` takes the same `--stage` and shows its tables at that stage, so the report and
+  the checker always agree.
   At that stage an attribute's criticality is its latest reclassification at or before the stage,
   else its stated or derived criticality, and only controls applying at that stage count.
 

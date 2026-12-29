@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from openqbd.checks import Context, Finding
-from openqbd.model import QbDModel
+from openqbd.checks import Context, Finding, default_stage
+from openqbd.model import CQA, QbDModel
 from openqbd.schemes import Scheme
 
 
@@ -25,13 +25,31 @@ def _table(header: list[str], rows: list[list[object]]) -> list[str]:
     return out
 
 
-def report_markdown(model: QbDModel, scheme: Scheme | None, findings: list[Finding]) -> str:
-    ctx = Context(model, scheme)
+def _criticality(ctx: Context, cqa: CQA) -> str | None:
+    """Criticality at the report's stage, saying so when a reclassification decided it."""
+    label = ctx.cqa_label(cqa)
+    order = ctx.model.product.lifecycle
+    if ctx.stage in order:
+        here = order.index(ctx.stage)
+        applied = [r for r in cqa.reclassified if r.stage in order and order.index(r.stage) <= here]
+        if applied:
+            latest = max(applied, key=lambda r: order.index(r.stage))
+            return f"{label} (reclassified at {latest.stage})"
+    return label
+
+
+def report_markdown(model: QbDModel, scheme: Scheme | None, findings: list[Finding],
+                    stage: str | None = None) -> str:
+    """Render the report. Criticality and controls are shown at `stage`, as `check` evaluates
+    them, so the tables and the findings agree (default: the last declared lifecycle stage)."""
+    ctx = Context(model, scheme, stage if stage is not None else default_stage(model))
     p = model.product
     out = [f"# {p.name}", ""]
     out += _table(["Product", "Modality", "Stage", "Scoring scheme", "Data class"],
                   [[p.id, p.modality, p.stage, p.scoring_scheme + ("" if scheme else " (not found)"),
                     p.data_class]])
+    if ctx.stage:
+        out += ["", f"Lifecycle stage shown: {ctx.stage} (of {', '.join(p.lifecycle)})."]
     if p.not_yet_modelled:
         out += ["", f"Not yet modelled: {', '.join(p.not_yet_modelled)}."]
 
@@ -40,7 +58,7 @@ def report_markdown(model: QbDModel, scheme: Scheme | None, findings: list[Findi
 
     out += ["", "## Quality attributes", ""]
     out += _table(["Id", "Attribute", "Category", "Scores", "Criticality", "Linked to"],
-                  [[c.id, c.attribute, c.category, _scores(c.scores), ctx.cqa_label(c),
+                  [[c.id, c.attribute, c.category, _scores(c.scores), _criticality(ctx, c),
                     c.linked_qtpp + c.linked_cqas] for c in model.cqas])
 
     if model.risk:
@@ -54,6 +72,8 @@ def report_markdown(model: QbDModel, scheme: Scheme | None, findings: list[Findi
     by_cqa: dict[str, list] = {c.id: [] for c in model.cqas}
     factor_only = []
     for el in model.control_strategy:
+        if not ctx.applies(el.stage):
+            continue  # scoped to another lifecycle stage
         for cid in el.controls_cqas:
             by_cqa.setdefault(cid, []).append(el)
         if not el.controls_cqas:
@@ -61,10 +81,11 @@ def report_markdown(model: QbDModel, scheme: Scheme | None, findings: list[Findi
     rows = []
     for c in model.cqas:
         els = by_cqa[c.id]
+        crit = _criticality(ctx, c)
         if not els:
-            rows.append([c.id, c.attribute, ctx.cqa_label(c), "**none**", "-", "-"])
+            rows.append([c.id, c.attribute, crit, "**none**", "-", "-"])
         for el in els:
-            rows.append([c.id, c.attribute, ctx.cqa_label(c), el.id, el.type, el.acceptance_criterion])
+            rows.append([c.id, c.attribute, crit, el.id, el.type, el.acceptance_criterion])
     out += _table(["Attribute", "Name", "Criticality", "Control", "Type", "Acceptance criterion"], rows)
     if factor_only:
         out += ["", "Controls on process inputs only:", ""]

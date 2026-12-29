@@ -26,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     trace.add_argument("folder")
     report = sub.add_parser("report", help="print a one-page Markdown report of a model")
     report.add_argument("folder")
+    report.add_argument("--stage", help="lifecycle stage to show (default: the last one declared)")
     args = parser.parse_args(argv)
 
     try:
@@ -45,7 +46,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "trace":
             sys.stdout.write(traceability_mermaid(model, scheme))
         else:
-            sys.stdout.write(report_markdown(model, scheme, run_checks(model, args.folder)))
+            try:
+                findings = run_checks(model, args.folder, stage=args.stage)
+            except ValueError as exc:
+                print(exc, file=sys.stderr)
+                return 2
+            sys.stdout.write(report_markdown(model, scheme, findings, stage=args.stage))
         return 0
 
     try:
