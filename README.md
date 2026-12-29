@@ -1,5 +1,7 @@
 # OpenQbD: Quality by Design as code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642188.svg)](https://doi.org/10.5281/zenodo.25642188)
+
 > **Status: early draft (v0.1 format).** Expect breaking changes until v1.
 
 OpenQbD is an open tool for building, checking and sharing the Quality by Design
@@ -35,8 +37,8 @@ platforms rather than replace them.
 2. **A gap checker.** It reads a model and reports breaks in the chain, for
    example a CQA with no control element, a high-risk link with no supporting
    study, or a criticality call with no justification.
-3. **Views.** A traceability map from QTPP to control (Mermaid). Planned: risk
-   matrices, a one-page report, and a draft outline of the pharmaceutical
+3. **Views.** A traceability map from QTPP to control (Mermaid) and a one-page
+   Markdown report. Planned: risk matrices and a draft outline of the pharmaceutical
    development section (CTD 3.2.P.2 / 3.2.S.2.6) generated from the model.
 4. **Platform templates** (planned, built through contributions). Each is a
    starter library of CQAs, typical parameters and cited criticality rationale
@@ -55,11 +57,15 @@ pip install -e ".[dev]"
 openqbd check examples/synthetic-conjugate   # a clean model: 0 errors
 openqbd check examples/a-vax                 # finds 3 real gaps in the published case study
 openqbd trace examples/a-vax                 # Mermaid traceability map
+openqbd report examples/a-vax > a-vax.md     # one-page Markdown report for non-YAML readers
 pytest
 ```
 
 `openqbd check` exits 1 when it finds errors, which is expected for the A-VAX example; see
 [examples/a-vax/README.md](examples/a-vax/README.md) for what it finds and why.
+
+**New to it?** The [tutorial](docs/tutorial.md) builds a small synthetic vaccine model step by
+step in about 30 minutes, showing what the checker catches at each step.
 
 ## Worked example: A-VAX
 
@@ -96,6 +102,13 @@ Contributions of domain knowledge are as welcome as code. A good first
 contribution is to add one CQA to a platform template, with its rationale and a
 citation. See [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled
 `good first issue`.
+
+## Citing OpenQbD
+
+Cite the software with its Zenodo DOI,
+[10.5281/zenodo.25642188](https://doi.org/10.5281/zenodo.25642188). That DOI always points
+to the latest version; each release also has its own DOI on Zenodo. GitHub's "Cite this
+repository" button gives the same reference from [CITATION.cff](CITATION.cff).
 
 ## Licence
 

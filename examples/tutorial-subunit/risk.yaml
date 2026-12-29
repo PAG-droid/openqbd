@@ -1,0 +1,9 @@
+- id: RL-01
+  factor: PP-01-01
+  cqa: CQA-02
+  method: fmea
+  scores: {severity: 8, occurrence: 4, detection: 4}
+  rationale: Adsorption depends on pH relative to the antigen's isoelectric point; illustrative scores.
+  evidence: [ST-01]
+  sources: &synthetic
+    - {type: synthetic, ref: "Tutorial example, not real product data"}

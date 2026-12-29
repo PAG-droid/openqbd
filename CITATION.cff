@@ -9,8 +9,17 @@ abstract: >-
 authors:
   - family-names: Gilbert
     given-names: Philippe-Alexandre
-version: 0.1.0
-date-released: 2026-12-24
+    orcid: "https://orcid.org/0000-0002-2286-8324"
+version: 0.2.1
+date-released: 2026-12-25
+doi: 10.5281/zenodo.25642188
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25642188
+    description: Concept DOI, all versions (Zenodo)
+  - type: doi
+    value: 10.5281/zenodo.25642189
+    description: Version 0.2.1 (Zenodo)
 license: Apache-2.0
 repository-code: "https://github.com/PAG-droid/openqbd"
 keywords:

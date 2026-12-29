@@ -1,0 +1,18 @@
+- id: QTPP-01
+  element: Immunogenicity
+  target: Induces neutralising antibodies against the target antigen
+  rationale: The clinical purpose of the vaccine.
+  sources: &synthetic
+    - {type: synthetic, ref: "Tutorial example, not real product data"}
+
+- id: QTPP-02
+  element: Safety
+  target: Acceptable reactogenicity profile
+  rationale: Required for any prophylactic vaccine.
+  sources: *synthetic
+
+- id: QTPP-03
+  element: Dosage form
+  target: Aluminium-adjuvanted suspension for intramuscular injection
+  rationale: Chosen for illustration.
+  sources: *synthetic

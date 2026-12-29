@@ -1,0 +1,22 @@
+- id: CS-01
+  type: release-specification
+  controls_cqas: [CQA-01]
+  description: Antigen content tested at drug product release.
+  rationale: Critical attribute with a direct analytical measure; illustrative.
+  sources: &synthetic
+    - {type: synthetic, ref: "Tutorial example, not real product data"}
+
+- id: CS-02
+  type: parameter-control
+  controls_cqas: [CQA-02]
+  controls_factors: [PP-01-01]
+  description: Adsorption pH held within its proven acceptable range.
+  rationale: The high-ranked risk to adsorption; illustrative.
+  sources: *synthetic
+
+- id: CS-03
+  type: in-process-control
+  controls_cqas: [CQA-02]
+  description: Percent adsorption measured after formulation.
+  rationale: Confirms the parameter control worked; illustrative.
+  sources: *synthetic
